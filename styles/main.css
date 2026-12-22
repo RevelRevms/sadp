@@ -18,22 +18,25 @@
 }
 
 /* ===== SCROLLBAR ===== */
-html::-webkit-scrollbar {
-  width: 10px;
-}
+/* Sólo en computadora: en el teléfono se usa la barra propia, que no ocupa espacio */
+@media (hover: hover) and (pointer: fine) {
+  html::-webkit-scrollbar {
+    width: 10px;
+  }
 
-html::-webkit-scrollbar-track {
-  background: transparent;
-}
+  html::-webkit-scrollbar-track {
+    background: #EFE7D8;   /* igual que la página: si no, se ve una línea a la derecha */
+  }
 
-html::-webkit-scrollbar-thumb {
-  background: rgba(201, 184, 154, 0.4);
-  border-radius: 10px;
-  transition: var(--transition);
-}
+  html::-webkit-scrollbar-thumb {
+    background: rgba(201, 184, 154, 0.85);
+    border-radius: 10px;
+    transition: var(--transition);
+  }
 
-html::-webkit-scrollbar-thumb:hover {
-  background: rgba(201, 184, 154, 0.7);
+  html::-webkit-scrollbar-thumb:hover {
+    background: #b9a582;
+  }
 }
 
 /* ===== ESTILOS GENERALES ===== */
@@ -54,6 +57,12 @@ html, body {
   background: #D4C4A8; 
   line-height: 1.55;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Fondo oscuro detrás de la intro: si el teléfono deja un píxel sin cubrir, no se ve una línea clara */
+html.intro-oscura,
+html.intro-oscura body {
+  background: #1c0d05;
 }
 
 /* ===== WELCOME SECTION ===== */
@@ -78,10 +87,16 @@ html, body {
 
 /* Ya en marcha: se retira la foto inicial para que no asome tras el destello */
 .welcome.en-marcha {
+  background: #1c0d05;
+}
+
+/* Desde el destello, fondo claro */
+.welcome.destello {
   background: #fff8ea;
 }
 
-#intro-canvas {
+#intro-canvas,
+#intro-video {
   position: absolute;
   top: 0; left: 0;
   width: 100%; height: 100%;
@@ -89,7 +104,30 @@ html, body {
   opacity: 0;
 }
 
-#intro-canvas.lista {
+#intro-video {
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Un píxel de más por lado: algunos teléfonos dibujan el video un poco más angosto que la pantalla */
+#intro-video,
+.intro-foto {
+  top: -1px !important; left: -1px !important;
+  width: calc(100% + 2px) !important; height: calc(100% + 2px) !important;
+}
+
+/* Foto del video que tapa los saltos internos */
+.intro-foto {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#intro-canvas.lista,
+#intro-video.lista {
   opacity: 1;
   transition: opacity 0.35s linear;
 }
@@ -122,6 +160,97 @@ html, body {
   transition: opacity 0.35s ease;
 }
 
+/* Invitación a tocar */
+.intro-toque {
+  position: absolute;
+  left: 50%;
+  bottom: max(16%, 110px);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  width: max-content;
+  max-width: 90%;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: none;
+  color: #ffe9c6;
+  font: inherit;
+  font-size: 1.15rem;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 4px #000, 0 0 18px rgba(0, 0, 0, 0.9);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s 0.35s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Pantallas bajas (teléfono acostado): abajo, para no tapar la figura */
+@media (max-height: 520px) {
+  .intro-toque { bottom: 14px; gap: 0.5rem; font-size: 1rem; }
+}
+
+.intro-toque span {
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(24, 11, 3, 0.68);
+}
+
+.intro-toque.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s;
+}
+
+.intro-toque i {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 226, 170, 0.95);
+  box-shadow: 0 0 18px 4px rgba(255, 190, 100, 0.75);
+}
+
+.intro-toque i::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border: 2px solid rgba(255, 220, 160, 0.9);
+  border-radius: 50%;
+  animation: toqueOnda 1.8s ease-out infinite;
+}
+
+@keyframes toqueOnda {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+
+/* Ya tocó, pero aún falta cargar algo */
+.welcome.preparando::after {
+  content: "Preparando…";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(16%, 110px);
+  color: #ffe9c6;
+  text-align: center;
+  text-shadow: 0 1px 4px #000;
+  opacity: 0;
+  animation: preparando 0.4s ease 2.5s forwards;
+}
+
+@keyframes preparando {
+  to { opacity: 1; }
+}
+
 .intro-skip {
   position: absolute;
   right: max(20px, env(safe-area-inset-right));
@@ -135,18 +264,18 @@ html, body {
   font: inherit;
   font-size: 0.95rem;
   cursor: pointer;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: opacity 0.4s ease, background 0.2s;
+}
+
+.intro-skip.oculto {
   opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.6s ease 0.4s, visibility 0s 0.4s, background 0.2s;
+  pointer-events: none;
 }
 
-.intro-skip.visible {
-  opacity: 1;
-  visibility: visible;
-}
-
-.intro-skip:hover,
-.intro-skip:focus-visible {
+.intro-skip:hover {
   background: rgba(90, 50, 18, 0.8);
 }
 

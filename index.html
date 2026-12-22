@@ -10,13 +10,17 @@
   <meta property="og:description" content="Parroquia San Antonio de Padua: horarios de misas, sacramentos, eventos, oraciones y contacto.">
   <meta property="og:locale" content="es_GT">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="styles/main.css?v=20261222d">
+  <!-- Los iconos no detienen la carga de la página -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><style>#welcome{display:none}#main{display:flex}</style></noscript>
+  <link rel="stylesheet" href="styles/main.css?v=20261222i">
 </head>
 <body>
 
   <div id="welcome" class="welcome">
+    <video id="intro-video" muted playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
     <canvas id="intro-canvas" aria-hidden="true"></canvas>
+    <button type="button" id="intro-toque" class="intro-toque"><i aria-hidden="true"></i><span></span></button>
     <button type="button" id="intro-skip" class="intro-skip">Saltar intro</button>
   </div>
   <canvas id="intro-vuelo" aria-hidden="true"></canvas>
@@ -137,6 +141,23 @@
     </footer>
   </main>
 
-  <script src="js/main.js?v=20261222d"></script>
+  <!-- Seguro de la intro: funciona aunque lo demás no cargue. Nadie se queda sin entrar. -->
+  <script>
+    (function () {
+      var bienvenida = document.getElementById('welcome'), pagina = document.getElementById('main'), segundos = 0;
+      function entrar() {
+        if (window.introEntrar) { window.introEntrar(); return; }
+        pagina.className += ' show';
+        bienvenida.style.display = 'none';
+      }
+      document.getElementById('intro-skip').onclick = function () { if (!window.introEntrar) entrar(); };
+      var reloj = setInterval(function () {
+        segundos++;
+        if (/\bshow\b/.test(pagina.className)) { clearInterval(reloj); return; }
+        if (segundos >= 12 && !window.introEntrar) { clearInterval(reloj); entrar(); }
+      }, 1000);
+    })();
+  </script>
+  <script src="js/main.js?v=20261222i"></script>
 </body>
 </html>

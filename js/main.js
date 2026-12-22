@@ -8,19 +8,43 @@ const introSkip = document.getElementById('intro-skip');
 // false = la intro se ve siempre
 const INTRO_UNA_VEZ_POR_VISITA = true;
 
+// La Biblia se abre sola; cuando se forma la figura, la intro espera un toque (o clic) para entrar.
+// Si nadie toca, sigue sola a los segundos que diga aquí. 0 = espera siempre.
+const INTRO_ESPERA = 15;
+
 let introTerminada = false;
 let introSaltada = false;
 let introControl = null;
 
 // Muestra el index debajo y desvanece la intro
+// Durante la intro no hay barra de desplazamiento, pero se le guarda su espacio en la página:
+// así, cuando vuelve, no aparece una línea a la derecha ni se corre el contenido.
+const raiz = document.documentElement;
+function quitarBarra() {
+  raiz.style.overflowY = 'scroll';
+  const ancho = window.innerWidth - raiz.clientWidth;
+  raiz.style.overflowY = '';
+  raiz.classList.add('en-intro', 'intro-oscura');
+  if (ancho > 0) main.style.paddingRight = ancho + 'px';
+}
+function devolverBarra() {
+  raiz.classList.remove('en-intro');
+  main.style.paddingRight = '';
+}
+
 function startTransition(ms = 1500) {
+  raiz.classList.remove('intro-oscura');
+  welcome.classList.add('destello');
   if (introTerminada) return;
   introTerminada = true;
-  document.documentElement.classList.remove('en-intro');
+  if (introToque) introToque.classList.remove('visible');
   welcome.style.transitionDuration = ms + 'ms';
   welcome.classList.add('fade-out');
   main.classList.add('show');
-  setTimeout(() => { welcome.style.display = 'none'; }, ms);
+  setTimeout(() => {
+    welcome.style.display = 'none';
+    if (!main.classList.contains('santo-en-vuelo')) devolverBarra();   // si el santo aún viaja, al llegar
+  }, ms);
 }
 
 function debeVerseIntro() {
@@ -35,47 +59,122 @@ function debeVerseIntro() {
   return !vista || (nav && nav.type === 'reload');
 }
 
-// La animación sólo se descarga cuando se va a mostrar
-function cargarIntro() {
-  return Promise.all(['three.min.js', 'assets.js', 'textos.js', 'intro.js'].map(f => new Promise((ok, no) => {
+// ¿Cómo se muestra? 'video' = la misma animación ya filmada (celulares y equipos modestos)
+//                   '3d'    = en vivo (computadoras con tarjeta gráfica)
+function modoIntro() {
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return 'video';
+  if (window.matchMedia('(pointer: coarse)').matches || Math.min(window.innerWidth, window.innerHeight) < 600) return 'video';
+  if ((navigator.deviceMemory || 8) < 4 || (navigator.hardwareConcurrency || 8) < 4) return 'video';
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    if (!gl) return 'video';
+    const d = gl.getExtension('WEBGL_debug_renderer_info');
+    const tarjeta = String(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    const suelta = gl.getExtension('WEBGL_lose_context');
+    if (suelta) suelta.loseContext();
+    if (/swiftshader|llvmpipe|software|basic render/i.test(tarjeta)) return 'video';
+  } catch (e) { return 'video'; }
+  return '3d';
+}
+
+// Los archivos sólo se descargan cuando se van a usar
+const cargados = {};
+function cargarIntro(archivos) {
+  return Promise.all(archivos.map(f => cargados[f] || (cargados[f] = new Promise((ok, no) => {
     const s = document.createElement('script');
-    s.src = 'js/intro/' + f + '?v=20261222d';
+    s.src = 'js/intro/' + f + '?v=20261222i';
     s.charset = 'utf-8';
     s.async = false;
     s.onload = ok;
     s.onerror = no;
     document.head.appendChild(s);
-  })));
+  }))));
+}
+
+// Muestra una invitación y cumple la promesa cuando la persona toca la pantalla
+const introToque = document.getElementById('intro-toque');
+function esperarToque(accion) {
+  const verbo = window.matchMedia('(pointer: coarse)').matches ? 'Toca' : 'Haz clic';
+  return new Promise(ok => {
+    let reloj = 0;
+    introToque.querySelector('span').textContent = `${verbo} para ${accion}`;
+    introToque.classList.add('visible');
+    const seguir = e => {
+      if (e && e.target === introSkip) return;
+      clearTimeout(reloj);
+      welcome.removeEventListener('click', seguir);
+      introToque.classList.remove('visible');
+      ok();
+    };
+    welcome.addEventListener('click', seguir);
+    if (INTRO_ESPERA) reloj = setTimeout(seguir, INTRO_ESPERA * 1000);
+  });
 }
 
 if (welcome && introCanvas) {
-  if (debeVerseIntro()) {
-    document.documentElement.classList.add('en-intro');
-    introSkip.addEventListener('click', () => {
-      if (introTerminada) return;
-      introSaltada = true;
-      main.classList.remove('santo-en-vuelo');
-      startTransition(600);
-      if (introControl) introControl.stop();
-    });
-    // Si el equipo no puede mostrar la animación, se entra directo a la página
-    const seguro = setTimeout(() => { introSaltada = true; startTransition(600); }, 10000);
-    cargarIntro().then(() => IntroSADP.play({
-      canvas: introCanvas,
-      flyCanvas: document.getElementById('intro-vuelo'),
-      target: document.querySelector('.welcome-image img'),
-      onReady: () => { clearTimeout(seguro); introCanvas.classList.add('lista'); setTimeout(() => welcome.classList.add('en-marcha'), 500); introSkip.classList.add('visible'); },
-      // El santo viaja en partículas hasta su lugar y ahí aparece la imagen real
-      onDepart: () => main.classList.add('santo-en-vuelo'),
-      onFlash: () => {
-        introSkip.classList.remove('visible');
-        startTransition(900);
-      },
-      onLand: () => main.classList.add('santo-llego')
-    })).then(control => {
-      introControl = control;
-      if (introSaltada) control.stop();
-    }).catch(() => { clearTimeout(seguro); startTransition(600); });
+  window.introEntrar = () => {   // la usan el botón "Saltar" y el seguro de index.html
+    if (introTerminada) return;
+    introSaltada = true;
+    main.classList.remove('santo-en-vuelo');
+    startTransition(600);
+    if (introControl) introControl.stop();
+  };
+  introSkip.addEventListener('click', window.introEntrar);
+
+  const red = navigator.connection || {};
+  const redLenta = red.saveData || /2g/.test(red.effectiveType || '');
+
+  if (debeVerseIntro() && !redLenta) {
+    quitarBarra();
+    const introVideo = document.getElementById('intro-video');
+    const empezar = Promise.resolve();       // sin toque: arranca en cuanto está lista
+    welcome.classList.add('preparando');     // sólo se nota si tarda en cargar
+    setTimeout(() => { if (!window.introEnMarcha) window.introEntrar(); }, 14000);
+    const continuar = () => esperarToque('entrar');
+    const mostrar = (modo) => {
+      const pantalla = modo === '3d' ? introCanvas : introVideo;
+      const opciones = {
+        canvas: introCanvas,
+        video: introVideo,
+        flyCanvas: document.getElementById('intro-vuelo'),
+        target: document.querySelector('.welcome-image img'),
+        empezar,
+        continuar,
+        onReady: () => {
+          pantalla.classList.add('lista');
+          empezar.then(() => {
+            window.introEnMarcha = true;
+            welcome.classList.remove('preparando');
+            setTimeout(() => welcome.classList.add('en-marcha'), 500);
+          });
+        },
+        // El santo viaja en partículas hasta su lugar y ahí aparece la imagen real
+        onDepart: () => main.classList.add('santo-en-vuelo'),
+        onFlash: trabado => {
+          if (trabado) main.classList.remove('santo-en-vuelo');
+          introSkip.classList.add('oculto');
+          startTransition(900);
+        },
+        onLand: () => main.classList.add('santo-llego'),
+        onEnd: devolverBarra
+      };
+      const listo = modo === '3d'
+        ? cargarIntro(['three.min.js', 'assets.js', 'textos.js', 'vuelo.js', 'intro.js']).then(() => IntroSADP.play(opciones))
+        : cargarIntro(['vuelo.js', 'intro.js']).then(() => IntroSADP.playVideo(opciones));
+      return listo.then(control => {
+        introControl = control;
+        if (introSaltada) control.stop();
+      });
+    };
+    const modo = modoIntro();
+    mostrar(modo)
+      .catch(err => {
+        if (modo !== '3d' || introSaltada) throw err;
+        const lienzo = document.getElementById('intro-vuelo');   // lienzo nuevo: el anterior ya se liberó
+        lienzo.replaceWith(lienzo.cloneNode(false));
+        return mostrar('video');
+      })
+      .catch(() => window.introEntrar());
   } else {
     startTransition(0);
   }
@@ -212,7 +311,8 @@ document.querySelectorAll('[data-facebook]').forEach(caja => {
       marco.allow = 'encrypted-media; picture-in-picture; web-share';
       marco.allowFullscreen = true;
       marco.src = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(FACEBOOK_PARROQUIA)}&${alterna ? 'tabs=timeline' : 'show_posts=true'}&width=${base}&height=${altoMarco}&small_header=true&hide_cover=true&show_facepile=false&adapt_container_width=true&locale=es_LA`;
-      ventana.replaceChildren(marco);
+      ventana.textContent = '';
+      ventana.appendChild(marco);
     }
     ventana.style.width = `${Math.floor(base * escala)}px`;
     marco.style.width = `${base}px`;

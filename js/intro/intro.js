@@ -14,12 +14,13 @@
     luz: 1.5,          // la luz empieza a escapar
     particulas: 3.4,   // las luces salen de la Biblia
     imagen: 6.3,       // la figura de luz se define
+    espera: 7.05,      // la figura queda brillando hasta que tocan la pantalla
     resplandor: 7.1,  // comienza el gran resplandor
     indice: 7.8,      // pantalla blanca: aquí aparece la página
     fin: 8.0
   };
   // vuelo hacia el index (segundos desde que INICIA el resplandor)
-  const V = { aparece: 0, parte: 0, dura: 2.1, funde: 0.6 };
+  const V = { aparece: 0, parte: 0, dura: 2.1, funde: 0.6, ciclo: 8 };
 
   const W = 2, H = 2.8, TH = 0.5, CT = 0.035;      // página y grosor del libro
   const WC = W + 0.06, HC = H + 0.12;              // tapa
@@ -556,19 +557,21 @@
       if (pr) PR = pr; const w = Math.max(1, cv.clientWidth), h = Math.max(1, cv.clientHeight); asp = w / h; rd.setPixelRatio(PR); rd.setSize(w, h, false); comp.setPixelRatio(PR); comp.setSize(w, h);
       bloom.resolution.set(w, h); cam.aspect = asp; const tv = Math.max(Math.tan(17.5 * Math.PI / 180), .235 / asp); cam.fov = 2 * Math.atan(tv) * 180 / Math.PI; cam.updateProjectionMatrix(); u.uPx.value = h * PR / (2 * tv); FINAL.asp = asp;
     }
-    function render(t, extra = 0) {
-      const ta = t + extra;
+    function render(t, extra = 0, pausa = 0) {
+      const ta = t + extra + pausa;   // pausa: tiempo que la figura lleva esperando, sigue viva
       poseBook(t);
-      const [x, y, z, d, az, el] = key7(t), ra = az * Math.PI / 180, re = el * Math.PI / 180; cam.position.set(x + d * Math.sin(ra) * Math.cos(re), y + d * Math.sin(re), z + d * Math.cos(ra) * Math.cos(re)); cam.lookAt(x, y, z);
+      // Mientras espera el toque, la cámara respira: se acerca y vuelve cada V.ciclo segundos
+      const aire = .5 - .5 * Math.cos(pausa / V.ciclo * Math.PI * 2);
+      const [x, y, z, d0, az0, el] = key7(t), d = d0 * (1 - .035 * aire), az = az0 + 1.8 * aire, ra = az * Math.PI / 180, re = el * Math.PI / 180; cam.position.set(x + d * Math.sin(ra) * Math.cos(re), y + d * Math.sin(re), z + d * Math.cos(ra) * Math.cos(re)); cam.lookAt(x, y, z);
       holy.rotation.y = Math.atan2(cam.position.x, cam.position.z) * ss(T.particulas - 1, T.particulas + 2, t);
       const leak = ss(T.luz, T.luz + 2.2, t), erupt = ss(T.particulas - .4, T.particulas + 1.2, t), form = ss(T.imagen - 1.1, T.imagen + .5, t), end = ss(T.resplandor, T.fin, t), fk = Math.sin(ta * 9.1) * .06 + Math.sin(ta * 15.7 + 1) * .04 + Math.sin(ta * 4.3) * .05;
-      u.uT.value = t; u.uReveal.value = sat((t - T.imagen) / 1.0); u.uEnd.value = end; u.uGone.value = ss(T.resplandor, T.resplandor + .16, t); u.uGlow.value = form;
-      u.uI.value = leak * .42 + erupt * .22 - form * .30 + end * 2.5; u.uSpread.value = .35 + leak * .35 + erupt * .75; u.uHalo.value = form * .62 + end * 3; u.uAura.value = ss(T.particulas + 1.6, T.imagen + .8, t) * .34 + end * 2; u.uSp.value = leak * .35 + erupt * .75 - form * .35;
+      u.uT.value = t + pausa; u.uReveal.value = sat((t - T.imagen) / 1.0); u.uEnd.value = end; u.uGone.value = ss(T.resplandor, T.resplandor + .16, t); u.uGlow.value = form;
+      u.uI.value = leak * .42 + erupt * .22 - form * .30 + end * 2.5; u.uSpread.value = .35 + leak * .35 + erupt * .75; u.uHalo.value = form * (.62 + .22 * aire) + end * 3; u.uAura.value = ss(T.particulas + 1.6, T.imagen + .8, t) * (.34 + .12 * aire) + end * 2; u.uSp.value = leak * .35 + erupt * .75 - form * .35;
       luces.forEach(p => { p.renderOrder = u.uReveal.value > .5 ? 3.5 : 6; });   // al final las chispas quedan detrás del santo
       c1.intensity = 7 * (1 + fk); c2.intensity = 6 * (1 - fk); key.intensity = 215 * (1 + fk * .25) * (1 - .35 * erupt); inner.intensity = leak * 6 + erupt * 3 - form * 4 + end * 40; inner.position.y = .55 + erupt * .5;
       faceMats.forEach(m => { m.emissiveIntensity = leak * 1.5 + erupt * .5 - form * .9 + end * 3; }); edgeMat.emissiveIntensity = 0; back.material.color.setScalar(.8 - .3 * form); flames.forEach(f => { f.material.uniforms.uT.value = ta; }); uAmb.value = ta;
       bloom.strength = .26 + .12 * leak - .16 * form + end * .9;
-      const f = fin.uniforms; f.uT.value = t; f.uFade.value = 1; f.uFlash.value = Math.pow(sat((t - T.resplandor) / (T.indice - T.resplandor)), 1.6); f.uAsp.value = asp; pv.set(.05, 2.5, 0).project(cam); f.uC.value.set(pv.x * .5 + .5, pv.y * .5 + .5);
+      const f = fin.uniforms; f.uT.value = ta; f.uFade.value = 1; f.uFlash.value = Math.pow(sat((t - T.resplandor) / (T.indice - T.resplandor)), 1.6); f.uAsp.value = asp; pv.set(.05, 2.5, 0).project(cam); f.uC.value.set(pv.x * .5 + .5, pv.y * .5 + .5);
       comp.render();
     }
     function dispose() { sc.traverse(o => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach(m => { for (const k in m) { const v = m[k]; if (v && v.isTexture) v.dispose(); } m.dispose(); }); }); comp.dispose(); bloom.dispose(); rt.dispose(); rd.dispose(); rd.forceContextLoss(); }
@@ -584,12 +587,12 @@
      imagen; se suelta de la figura de luz y vuelve a armarse sobre <img>. */
   async function flight(cv, mobile) {
     const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return null;
-    const img = await loadImg(window.INTRO_ASSETS.vuelo), w = mobile ? 215 : 322, h = mobile ? 320 : 480, c = canvas(w, h), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h);
+    const img = await loadImg(window.INTRO_VUELO.imagen), w = mobile ? 215 : 322, h = mobile ? 320 : 480, c = canvas(w, h), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h);
     const d = g.getImageData(0, 0, w, h).data, r = rng(77), A = [], C = [];
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (d[i + 3] > 10) { A.push((x + .5) / w, (y + .5) / h, r(), r()); C.push(d[i], d[i + 1], d[i + 2], d[i + 3]); } }
     const n = A.length / 4, sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, P = gl.createProgram();
     gl.attachShader(P, sh(gl.VERTEX_SHADER, `
-      attribute vec4 a; attribute vec4 c; uniform vec2 uS,uK[4]; uniform vec4 uR; uniform float uT,uPR,uW,uIn,uOut,uLuz; varying vec4 vC; varying float vK;
+      attribute vec4 a; attribute vec4 c; uniform vec2 uS,uK[4]; uniform vec4 uR; uniform float uT,uPR,uW,uIn,uOut,uLuz,uA; varying vec4 vC; varying float vK;
       const float PI=3.14159265;
       void main(){
         vec2 p0=mix(mix(uK[0],uK[1],a.x),mix(uK[2],uK[3],a.x),a.y), p1=uR.xy+a.xy*uR.zw;
@@ -598,7 +601,7 @@
         // tres corrientes que ondulan y se trenzan durante el viaje
         float st=floor(a.w*3.)-1.; float amp=min(L*.22,170.)+30.;
         vec2 p=mix(p0,p1,e)+nn*m*amp*(st*.75*sin(e*PI*2.+st*2.)+(a.z-.5)*.7-.35)+vec2(sin(a.w*50.+uT*9.),cos(a.z*50.+uT*8.))*m*16.;
-        float br=.5+.5*sin(a.w*80.+uT*22.); p+=(1.-step(.001,k))*vec2(sin(a.w*90.+uT*30.),cos(a.z*90.+uT*26.))*.8;
+        float br=.5+.5*sin(a.w*80.+uT*22.); p+=(1.-step(.001,k))*vec2(sin(a.w*90.+uA*2.6),cos(a.z*90.+uA*2.2))*1.1;
         float px0=length(uK[1]-uK[0])/uW, px1=uR.z/uW, set=smoothstep(.9,1.,k);
         float sz=mix(mix(px0,max(1.4,px1*.95)*(1.+a.z*1.3),smoothstep(0.,.15,k)),px1,set);
         vec3 col=c.rgb; float l=dot(col,vec3(.3,.59,.11));
@@ -606,17 +609,18 @@
         vec3 vue=mix(vec3(.80,.50,.14),vec3(1.,.80,.42),br);
         vec3 q=mix(oro,vue,smoothstep(0.,.2,k)); q=mix(q,col,smoothstep(.62,1.,k));
         q=mix(q,mix(vec3(1.,.66,.30),vec3(1.,.90,.66),l)*(.35+.75*l+.35*m),uLuz);
-        float al=mix(c.a,max(c.a,.55)*(.55+.45*br),m); float ini=uIn;
+        float al=mix(c.a,max(c.a,.55)*(.55+.45*br),m); al*=mix(1.,.55+.45*sin(a.w*60.+uA*3.5),(1.-step(.001,k))*uLuz); float ini=uIn;
         vC=vec4(q,al*ini*uOut); vK=set;
         gl_Position=vec4(p/uS*vec2(2.,-2.)+vec2(-1.,1.),0.,1.); gl_PointSize=max(1.,(sz+set*.35)*uPR);
       }`)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, `precision mediump float; uniform mediump float uLuzF; varying vec4 vC; varying float vK; void main(){ float d=length(gl_PointCoord-.5)*2.; float f=mix(smoothstep(1.05,.45,d),1.,vK); float a=vC.a*f; gl_FragColor=vec4(vC.rgb*a,a*(1.-uLuzF*.75)); }`));
     gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return null; gl.useProgram(P);
     const buf = (name, arr, type, norm) => { const b = gl.createBuffer(), l = gl.getAttribLocation(P, name); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, type, norm, 0, 0); };
     buf('a', new Float32Array(A), gl.FLOAT, false); buf('c', new Uint8Array(C), gl.UNSIGNED_BYTE, true); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    const U = {}; ['uS', 'uK', 'uR', 'uT', 'uPR', 'uW', 'uIn', 'uOut', 'uLuz', 'uLuzF'].forEach(k => { U[k] = gl.getUniformLocation(P, k); }); gl.uniform1f(U.uW, w);
+    const U = {}; ['uS', 'uK', 'uR', 'uT', 'uPR', 'uW', 'uIn', 'uOut', 'uLuz', 'uLuzF', 'uA'].forEach(k => { U[k] = gl.getUniformLocation(P, k); }); gl.uniform1f(U.uW, w);
     return {
       // k: esquinas de salida, R: rectángulo de llegada, t: avance 0..1
-      draw(k, R, t, vin, vout, luz = 0) {
+      draw(k, R, t, vin, vout, luz = 0, vivo = 0) {
+        gl.uniform1f(U.uA, vivo);
         gl.uniform1f(U.uLuz, luz); gl.uniform1f(U.uLuzF, luz);
         const cw = cv.clientWidth, ch = cv.clientHeight, pr = Math.min(window.devicePixelRatio || 1, 2), W2 = Math.round(cw * pr), H2 = Math.round(ch * pr); if (cv.width !== W2 || cv.height !== H2) { cv.width = W2; cv.height = H2; }
         gl.viewport(0, 0, W2, H2); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.uS, cw, ch); gl.uniform2fv(U.uK, new Float32Array(k.flat())); gl.uniform4f(U.uR, R.left, R.top, R.width, R.height); gl.uniform1f(U.uT, t); gl.uniform1f(U.uPR, pr); gl.uniform1f(U.uIn, vin); gl.uniform1f(U.uOut, vout); gl.drawArrays(gl.POINTS, 0, n);
@@ -627,7 +631,11 @@
 
   /* ------------------------------------------------ reproducción */
   // canvas: escena · flyCanvas: lienzo transparente · target: <img> del index donde se arma el santo
-  async function play({ canvas: cv, flyCanvas, target, onReady, onDepart, onFlash, onLand, onEnd }) {
+  // La historia arranca aquí, y frena suave antes de esperar el toque
+  const INICIO = 1 / 3, FRENO = 6.3;
+  const freno = t => (t <= FRENO ? 1 : Math.max(.03, Math.sqrt(Math.max(0, 1 - (t - FRENO) / (T.espera - FRENO)))));
+
+  async function play({ canvas: cv, flyCanvas, target, empezar, continuar, onReady, onDepart, onFlash, onLand, onEnd }) {
     const mobile = Math.min(window.innerWidth, window.innerHeight) < 700 || /Android|iPhone|iPad/i.test(navigator.userAgent);
     const [s, fly] = await Promise.all([build(cv, { mobile }), flyCanvas && target ? flight(flyCanvas, mobile).catch(() => null) : null]);
     let q = Math.min(window.devicePixelRatio || 1, mobile ? 1.6 : 1.5), t = 0, last = 0, alive = true, scene = true, departed = false, flashed = false, landed = false, n = 0, acc = 0, real = 0, K = null, waiting = true;
@@ -639,8 +647,10 @@
     if (fly) fly.draw(s.corners(), { left: 0, top: 0, width: 1, height: 1 }, 0, 0, 0);
     const cost = () => { let b = 1e9; for (let i = 0; i < 3 && (i === 0 || b < 120); i++) { const a = performance.now(); s.render(T.particulas + 1.5 + i * .1); s.sync(); b = Math.min(b, performance.now() - a); } return b; };
     for (let i = 0; i < 2; i++) { const c = cost(); if (c < 13 || q <= .5) break; q = Math.max(.5, q * Math.max(.5, Math.sqrt(11 / c))); s.resize(q); await frame(); }
+    if (cost() > 45) { s.dispose(); if (fly) fly.dispose(); throw new Error('equipo lento: se usa el video'); }
     s.warm(); s.render(0); s.sync();
     let rest = 0, calm = 0, sm = 1 / 60; const seen = [];
+    let iniciado = false, seguir = false, pedido = false, pausa = 0, suelta = 0; empezar.then(() => { iniciado = true; });
     const onR = () => { if (scene) s.resize(); }; window.addEventListener('resize', onR);
     const endScene = () => { if (scene) { scene = false; window.removeEventListener('resize', onR); setTimeout(s.dispose, 0); } };
     const stop = () => { if (!alive) return; alive = false; endScene(); if (fly) { fly.dispose(); flyCanvas.style.display = 'none'; } };
@@ -651,19 +661,30 @@
       // En reposo: la cámara y el libro no se mueven; sólo velas y polvo. Se sale de aquí
       // cuando el equipo dibuja parejo (24 cuadros seguidos sin sobresaltos).
       if (waiting) {
-        rest += Math.min(raw, .034); real += raw; if (raw) seen.push(raw); s.wake(); s.render(0, rest);   // wake: mismo trabajo que en movimiento
+        rest += Math.min(raw, .034); real = iniciado ? real + raw : 0; if (raw) seen.push(raw); s.wake(); s.render(0, rest);   // wake: mismo trabajo que en movimiento
         if (seen.length > 12) {
           const w = seen.slice(-12).sort((a, b) => a - b), med = w[6]; calm = raw < med * 1.6 + .004 ? calm + 1 : 0;
           if (calm > 10 && med > .024 && q > .55) { q = Math.max(.5, q * (med > .045 ? .6 : .8)); s.resize(q); calm = 0; seen.length = 0; }   // en reposo el cambio de resolución no se nota
-          else if ((calm >= 24 && real > .8) || real > 4) { waiting = false; sm = med; real = 0; }
-        } else if (real > 4) { waiting = false; sm = raw || sm; real = 0; }
+          else if (iniciado && ((calm >= 24 && real > .8) || real > 4)) { waiting = false; sm = med; real = 0; t = INICIO; rest -= INICIO; }
+        } else if (real > 4) { waiting = false; sm = raw || sm; real = 0; t = INICIO; rest -= INICIO; }
         requestAnimationFrame(tick); return;
       }
       // un cuadro tardío nunca se convierte en salto: el avance sigue al ritmo promedio
-      real += raw; sm += (Math.min(raw, .25) - sm) * .15; t += Math.min(raw, sm * 1.35);
+      sm += (Math.min(raw, .25) - sm) * .15; const paso = Math.min(raw, sm * 1.35);
+      // La historia frena y vuelve a arrancar suave; velas, chispas y luz siguen siempre a ritmo
+      // normal: lo que la historia no avanza se suma a la pausa.
+      let ritmo;
+      if (seguir) { suelta += paso; ritmo = Math.min(1, .1 + suelta / .35); t += paso * ritmo; real += raw; }
+      else {
+        ritmo = t < T.espera ? freno(t) : 0; const n0 = t; t = Math.min(T.espera, t + paso * ritmo);
+        if (t >= T.espera - .002) t = T.espera; else real += raw;
+        ritmo = paso ? (t - n0) / paso : 0;
+        if (t === T.espera && !pedido) { pedido = true; continuar().then(() => { seguir = true; }); }
+      }
+      pausa += paso * (1 - ritmo);
       if (real > 20) t = Math.max(t, T.indice);                      // nunca deja esperando a un equipo muy lento
       if (scene && raw && raw < .5) { n++; acc += raw; if (n === 40) { const m = acc / n; if (m > .060 && q > .55) { q = Math.max(.5, q * .7); s.resize(q); } n = 0; acc = 0; } }   // baja resolución si el equipo va lento
-      if (scene) { s.render(t, rest); K = s.corners(); }
+      if (scene) { s.render(t, rest, pausa); K = s.corners(); }
       if (fly && !departed && t >= T.resplandor) { departed = true; if (onDepart) onDepart(); }
       if (!flashed && t >= T.indice) { flashed = true; if (onFlash) onFlash(!!fly); }
       if (scene && t >= T.fin) endScene();                           // la escena 3D ya no se ve: se libera
@@ -679,5 +700,102 @@
     requestAnimationFrame(tick);
     return { stop };
   }
-  window.IntroSADP = { play, build, flight, T, V };
+  /* ------------------------------------------------ versión filmada
+     La misma animación en video, para celulares y equipos modestos. El vuelo
+     final de partículas sí es en vivo: es liviano y depende de la página. */
+  async function playVideo({ video, flyCanvas, target, empezar, continuar, onReady, onDepart, onFlash, onLand, onEnd }) {
+    const datos = window.INTRO_VUELO, M = datos.marcas;   // marcas: segundos del video
+    const film = window.innerWidth / window.innerHeight <= .745 ? datos.movil : datos.ancho;
+    const fly = await flight(flyCanvas, true).catch(() => null);
+    let alive = true, t = 0, last = 0, seguir = false, pedido = false, departed = false, flashed = false, landed = false, K = null;
+
+    video.muted = true; video.playsInline = true; video.preload = 'auto'; video.src = film.src; video.load();
+    await empezar;
+    // Arranca o avisa: sin video en marcha a los 8 s, se entra a la página
+    await new Promise((ok, no) => {
+      const limite = setTimeout(() => no(new Error('el video no arrancó')), 8000);
+      const fin = f => e => { clearTimeout(limite); f(e); };
+      video.addEventListener('playing', fin(ok), { once: true });
+      video.addEventListener('error', fin(no), { once: true });
+      const p = video.play(); if (p) p.catch(fin(no));
+    });
+
+    // Segundo del video -> segundo de la historia
+    function historia(s) {
+      if (s >= M.destello) return M.t2 + s - M.destello;
+      if (s <= M.freno) return INICIO + s;
+      const u = sat((s - M.freno) / (M.figura - M.freno)); return FRENO + (T.espera - FRENO) * u * (2 - u);
+    }
+    function corners() {   // esquinas del santo, medidas al filmar, llevadas a esta pantalla
+      const e = film.esquinas; let i = 0; while (i < e.length - 2 && e[i + 1][0] < t) i++;
+      const u = sat((t - e[i][0]) / (e[i + 1][0] - e[i][0])), W0 = video.clientWidth, H0 = video.clientHeight, s = Math.max(W0 / film.w, H0 / film.h);
+      return e[i][1].map((p, k) => [video.offsetLeft + W0 / 2 + (p[0] + (e[i + 1][1][k][0] - p[0]) * u) * s, video.offsetTop + H0 / 2 + (p[1] + (e[i + 1][1][k][1] - p[1]) * u) * s]);
+    }
+    const stop = () => { if (!alive) return; alive = false; clearInterval(vigia); video.pause(); foto.remove(); if (fly) { fly.dispose(); flyCanvas.style.display = 'none'; } };
+
+    // Vigía: si el video se traba 3 s, no deja a nadie esperando
+    let visto = -1, quieto = 0;
+    const vigia = setInterval(() => {
+      if (document.hidden || video.ended || flashed) { quieto = 0; return; }
+      if (video.paused) { const p = video.play(); if (p) p.catch(() => {}); }   // al volver de otra app
+      quieto = Math.abs(video.currentTime - visto) > .05 ? 0 : quieto + 1; visto = video.currentTime;
+      if (quieto >= 3) { stop(); if (onFlash) onFlash(true); }
+    }, 1000);
+
+    // Saltar dentro del video sin que se note: una foto del cuadro actual lo tapa mientras busca
+    const foto = document.createElement('canvas'); foto.className = 'intro-foto'; foto.setAttribute('aria-hidden', 'true');
+    video.parentNode.insertBefore(foto, video.nextSibling);
+    let saltando = false, nSalto = 0;
+    function saltar(a, fundir) {
+      const n = ++nSalto; saltando = true;
+      try {
+        if (!foto.width || foto.width !== video.videoWidth) { foto.width = video.videoWidth; foto.height = video.videoHeight; }
+        foto.getContext('2d').drawImage(video, 0, 0, foto.width, foto.height);
+        foto.style.transition = 'none'; foto.style.opacity = 1;
+      } catch (e) { /* sin foto: sólo se vería un cambio más seco */ }
+      const listo = () => {
+        if (n !== nSalto || !saltando || !alive) return;
+        saltando = false; s = video.currentTime;
+        foto.style.transition = fundir ? 'opacity ' + fundir + 's linear' : 'none'; foto.style.opacity = 0;
+      };
+      video.addEventListener('seeked', () => {
+        if (video.requestVideoFrameCallback) { video.requestVideoFrameCallback(listo); setTimeout(listo, 250); }
+        else requestAnimationFrame(() => requestAnimationFrame(listo));
+      }, { once: true });
+      video.currentTime = a;
+      if (video.paused) { const p = video.play(); if (p) p.catch(() => {}); }
+    }
+
+    if (onReady) onReady();
+    let s = 0;
+    function tick(now) {
+      if (!alive) return; const raw = last ? Math.min(.25, (now - last) / 1000) : 0; last = now;
+      if (!saltando) {
+        s += raw; if (!video.ended && Math.abs(s - video.currentTime) > .12) s = video.currentTime;   // reloj suave, atado al video
+        if (seguir) t = historia(Math.max(s, M.destello));
+        else {
+          t = Math.min(T.espera, historia(s));
+          if (s >= M.figura && !pedido) {
+            pedido = true;
+            continuar().then(() => { if (alive) { seguir = true; quieto = 0; saltar(M.destello, .3); } });   // el toque: destello y entrada
+          }
+          if (video.currentTime >= M.vuelta) saltar(video.currentTime - M.ciclo + .05);   // la espera se repite sin costura
+        }
+      }
+      if (fly && !departed && t >= T.resplandor) { departed = true; if (onDepart) onDepart(); }
+      if (!flashed && t >= T.indice) { flashed = true; if (onFlash) onFlash(); }
+      const v = t - T.resplandor, arr = V.parte + V.dura;
+      if (fly && v > V.aparece) {
+        if (t <= T.fin || !K) K = corners();
+        if (!landed && v >= arr) { landed = true; if (onLand) onLand(); }
+        fly.draw(K, target.getBoundingClientRect(), sat((v - V.parte) / V.dura), sat((v - V.aparece) / .12), 1 - sat((v - arr - .35) / (V.funde - .35)), 1 - ss(.15, .55, v));
+      }
+      if (v >= (fly ? arr + V.funde : T.fin - T.resplandor)) { stop(); if (onEnd) onEnd(); return; }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    return { stop };
+  }
+
+  window.IntroSADP = { play, playVideo, build, flight, T, V };
 })();
