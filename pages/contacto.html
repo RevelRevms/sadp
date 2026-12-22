@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Contacto - San Antonio de Padua</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../styles/main.css">
+  <meta name="description" content="Contacto, ubicación y horarios de atención de la Parroquia San Antonio de Padua.">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta property="og:title" content="Contacto - San Antonio de Padua">
+  <meta property="og:description" content="Contacto, ubicación y horarios de atención de la Parroquia San Antonio de Padua.">
+  <meta property="og:locale" content="es_GT">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../styles/main.css?v=20261222d">
   <style>
     .contact-grid {
       display: grid;
@@ -35,6 +41,18 @@
 
     .contact-info {
       margin: 1rem 0;
+    }
+
+    .contact-info a,
+    .map-link {
+      color: var(--secondary-color);
+    }
+
+    .map-frame {
+      display: block;
+      width: 100%;
+      height: 400px;
+      border: 0;
     }
 
     .contact-info p {
@@ -67,14 +85,6 @@
       margin: 2rem 0;
     }
 
-    .form-success {
-      background: rgba(76, 175, 80, 0.1);
-      border: 1px solid #4CAF50;
-      padding: 1rem;
-      border-radius: var(--border-radius);
-      margin: 1rem 0;
-      display: none;
-    }
   </style>
 </head>
 <body>
@@ -86,21 +96,20 @@
           <i class="fas fa-church"></i> Parroquia San Antonio de Padua
         </a>
         
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
           <span></span>
           <span></span>
           <span></span>
         </button>
 
-        <nav class="nav-menu" id="navMenu">
+        <nav class="nav-menu" id="navMenu" aria-label="Menú principal">
           <ul class="nav-list">
             <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
             <li><a href="quienes-somos.html" class="nav-link"><i class="fas fa-users"></i> Quiénes Somos</a></li>
             <li><a href="sacramentos.html" class="nav-link"><i class="fas fa-cross"></i> Sacramentos</a></li>
             <li><a href="horarios.html" class="nav-link"><i class="fas fa-clock"></i> Horarios</a></li>
             <li><a href="consejo-pastoral.html" class="nav-link"><i class="fas fa-hands-praying"></i> Consejo Pastoral</a></li>
-            <li><a href="eventos.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
-            <li><a href="noticias.html" class="nav-link"><i class="fas fa-newspaper"></i> Noticias</a></li>
+            <li><a href="noticias.html" class="nav-link"><i class="fas fa-newspaper"></i> Noticias y Eventos</a></li>
             <li><a href="galeria.html" class="nav-link"><i class="fas fa-images"></i> Galería</a></li>
             <li><a href="contacto.html" class="nav-link active"><i class="fas fa-envelope"></i> Contacto</a></li>
             <li><a href="donaciones.html" class="nav-link"><i class="fas fa-hand-holding-heart"></i> Donaciones</a></li>
@@ -125,26 +134,25 @@
           <h3>Dirección</h3>
           <div class="contact-info">
             <p><strong>Parroquia San Antonio de Padua</strong></p>
-            <p>6a Avenida 7-89, Zona 1</p>
-            <p>Antigua Guatemala, Sacatepéquez</p>
-            <p>Guatemala, Centroamérica</p>
+            <p>San Antonio Aguas Calientes</p>
+            <p>Sacatepéquez, Guatemala</p>
           </div>
         </div>
 
         <div class="contact-card">
           <div class="contact-icon">
-            <i class="fas fa-phone"></i>
+            <i class="fab fa-facebook"></i>
           </div>
-          <h3>Teléfonos</h3>
+          <h3>Redes Sociales</h3>
           <div class="contact-info">
-            <p><strong>Oficina Parroquial:</strong></p>
-            <p>+502 7832-4567</p>
-            <p><strong>Despacho Parroquial:</strong></p>
-            <p>+502 7832-4568</p>
+            <p><a href="https://www.facebook.com/Oficialsanantoniodepadua" target="_blank" rel="noopener">Facebook</a></p>
+            <p><a href="https://www.instagram.com/parro.sanantoniodepadua" target="_blank" rel="noopener">Instagram</a></p>
           </div>
         </div>
 
-        <div class="contact-card">
+        <!-- PENDIENTE correo: correos de ejemplo, falta configurar el real. Oculto; para mostrarlo, quita la etiqueta <template> y su cierre. -->
+      <template data-pendiente="correo">
+      <div class="contact-card">
           <div class="contact-icon">
             <i class="fas fa-envelope"></i>
           </div>
@@ -156,22 +164,14 @@
             <p>sacramentos@sanantoniodepadua.org</p>
           </div>
         </div>
+      </template>
       </div>
 
-      <div class="emergency-contact">
-        <h3><i class="fas fa-exclamation-triangle"></i> Contacto de Emergencia</h3>
-        <p>Para emergencias pastorales (Unción de Enfermos, acompañamiento espiritual urgente):</p>
-        <p><strong>Teléfono de Emergencia:</strong> +502 5555-7890 (Disponible 24/7)</p>
-      </div>
 
       <div class="content-section">
         <h2>Envíanos un Mensaje</h2>
-        <form id="contactForm" class="contact-form">
-          <div id="formSuccess" class="form-success">
-            <i class="fas fa-check-circle"></i> ¡Mensaje enviado correctamente! Te contactaremos pronto.
-          </div>
-
-          <div class="grid-2">
+        <form id="contactForm" class="contact-form" data-formulario="Mensaje desde la web">
+                    <div class="grid-2">
             <div class="form-group">
               <label for="nombre"><i class="fas fa-user"></i> Nombre Completo *</label>
               <input type="text" id="nombre" name="nombre" required>
@@ -215,18 +215,9 @@
       <div class="content-section">
         <h2>Ubicación</h2>
         <div class="map-container">
-          <div class="map-placeholder">
-            <div style="text-align: center;">
-              <i class="fas fa-map" style="font-size: 3rem; margin-bottom: 1rem;"></i>
-              <p><strong>Mapa de Ubicación</strong></p>
-              <p>6a Avenida 7-89, Zona 1</p>
-              <p>Antigua Guatemala, Sacatepéquez</p>
-              <a href="https://maps.google.com" target="_blank" style="color: var(--secondary-color); text-decoration: underline;">
-                Ver en Google Maps
-              </a>
-            </div>
-          </div>
+          <iframe class="map-frame" title="Mapa de San Antonio Aguas Calientes, Sacatepéquez" loading="lazy" src="https://www.google.com/maps?q=Parroquia+San+Antonio+de+Padua,+San+Antonio+Aguas+Calientes,+Sacatep%C3%A9quez&amp;hl=es&amp;z=16&amp;output=embed"></iframe>
         </div>
+        <p><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Parroquia+San+Antonio+de+Padua,+San+Antonio+Aguas+Calientes,+Sacatep%C3%A9quez" target="_blank" rel="noopener"><i class="fas fa-map-marker-alt"></i> Ver en Google Maps</a></p>
       </div>
 
       <div class="content-section">
@@ -249,20 +240,19 @@
 
     <footer>
       <div class="social-links">
-        <a href="https://www.facebook.com/share/1AquunAVcx/" target="_blank" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://www.instagram.com/parro.sanantoniodepadua?igsh=MXRneng4Nzg2MGgzNA==" target="_blank" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://share.google/6GaPNxTyI02Faqd63" target="_blank" class="social-icon" title="X"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="https://youtube.com/@sanantoniodepaduasaac?si=1y1MmxNRH4CD67kN" target="_blank" class="social-icon" title="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="https://www.tiktok.com/@sanantoniodepaduasaac?_r=1&_t=ZM-91NUqaGFZAB" target="_blank" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
-        <a href="#" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.facebook.com/share/1AquunAVcx/" target="_blank" rel="noopener" class="social-icon" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/parro.sanantoniodepadua?igsh=MXRneng4Nzg2MGgzNA==" target="_blank" rel="noopener" class="social-icon" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://x.com/san_saac" target="_blank" rel="noopener" class="social-icon" title="X" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://youtube.com/@sanantoniodepaduasaac?si=1y1MmxNRH4CD67kN" target="_blank" rel="noopener" class="social-icon" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.tiktok.com/@sanantoniodepaduasaac?_r=1&_t=ZM-91NUqaGFZAB" target="_blank" rel="noopener" class="social-icon" title="TikTok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="contacto.html" class="social-icon" title="Contacto" aria-label="Contacto"><i class="fas fa-envelope"></i></a>
       </div>
 
       <div class="footer-content">
         <div class="footer-section">
           <h3>Información</h3>
           <a href="horarios.html">Horarios</a>
-          <a href="eventos.html">Eventos</a>
-          <a href="noticias.html">Noticias</a>
+          <a href="noticias.html">Noticias y Eventos</a>
           <a href="galeria.html">Galería</a>
         </div>
         <div class="footer-section">
@@ -273,38 +263,20 @@
         </div>
         <div class="footer-section">
           <h3>Enlaces Útiles</h3>
-          <a href="https://www.conferenciaepiscopal.org.gt/" target="_blank">Conferencia Episcopal</a>
-          <a href="https://www.vatican.va/content/vatican/es.html" target="_blank">El Vaticano</a>
+          <a href="https://www.conferenciaepiscopal.org.gt/" target="_blank" rel="noopener">Conferencia Episcopal</a>
+          <a href="https://www.vatican.va/content/vatican/es.html" target="_blank" rel="noopener">El Vaticano</a>
           <a href="oraciones.html">Oraciones</a>
           <a href="enlaces.html">Enlaces</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2024 San Antonio de Padua. Todos los derechos reservados.</p>
+        <p>&copy; <span data-anio>2026</span> San Antonio de Padua. Todos los derechos reservados.</p>
         <p>Hecho con <span style="color: #d4a574;">❤</span> para nuestra comunidad</p>
       </div>
     </footer>
   </main>
 
-  <script src="../js/main.js"></script>
-  <script>
-    // Manejo del formulario de contacto
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      // Simular envío del formulario
-      const successMessage = document.getElementById('formSuccess');
-      successMessage.style.display = 'block';
-      
-      // Limpiar formulario
-      this.reset();
-      
-      // Ocultar mensaje después de 5 segundos
-      setTimeout(() => {
-        successMessage.style.display = 'none';
-      }, 5000);
-    });
-  </script>
+  <script src="../js/main.js?v=20261222d"></script>
 </body>
 </html>

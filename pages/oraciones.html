@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Oraciones - San Antonio de Padua</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../styles/main.css">
+  <meta name="description" content="Oraciones católicas, Santo Rosario y pedido de oraciones de la Parroquia San Antonio de Padua.">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta property="og:title" content="Oraciones - San Antonio de Padua">
+  <meta property="og:description" content="Oraciones católicas, Santo Rosario y pedido de oraciones de la Parroquia San Antonio de Padua.">
+  <meta property="og:locale" content="es_GT">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../styles/main.css?v=20261222d">
   <style>
     .prayer-categories {
       display: grid;
@@ -27,6 +33,121 @@
     .prayer-category:hover {
       transform: translateY(-5px);
       background: linear-gradient(135deg, #F5F1E8, #E8DCC8);
+    }
+
+    .prayer-category.elegida {
+      background: linear-gradient(135deg, #F5F1E8, #E8DCC8);
+      box-shadow: inset 0 0 0 2px var(--secondary-color), var(--shadow);
+    }
+
+    .prayer-content {
+      scroll-margin-top: 6rem;
+    }
+
+    .gospel-layout {
+      display: grid;
+      gap: 1.5rem;
+      align-items: start;
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 1000px) {
+      .gospel-layout {
+        grid-template-columns: minmax(0, 1fr) 300px;
+      }
+
+      .gospel-side {
+        position: sticky;
+        top: 6.5rem;
+      }
+    }
+
+    .gospel-frame {
+      position: relative;
+      height: 950px;
+      border: 1px solid rgba(201, 184, 154, 0.6);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+    }
+
+    .gospel-frame p {
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    .gospel-frame iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      border: 0;
+      transform-origin: 0 0;
+    }
+
+    .gospel-side {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .gospel-box {
+      background: rgba(201, 184, 154, 0.12);
+      border: 1px solid rgba(201, 184, 154, 0.6);
+      border-radius: var(--border-radius);
+      padding: 1.25rem;
+    }
+
+    .gospel-box h3 {
+      margin-bottom: 0.35rem;
+    }
+
+    .gospel-box a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 44px;
+      padding: 0.4rem 0;
+      color: var(--secondary-color);
+    }
+
+    .gospel-box a i {
+      width: 22px;
+      text-align: center;
+    }
+
+    .gospel-box input,
+    .gospel-btn {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 0.75rem;
+      padding: 0 1rem;
+      border: 2px solid var(--accent-color);
+      border-radius: var(--border-radius);
+      background: var(--white);
+      color: var(--primary-color);
+      font-size: 1rem;
+    }
+
+    .gospel-btn {
+      background: var(--accent-color);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .gospel-source {
+      font-size: 0.9rem;
+    }
+
+    .gospel-source a {
+      color: var(--secondary-color);
+    }
+
+    @media (max-width: 768px) {
+      .gospel-frame {
+        height: 75vh;
+        min-height: 520px;
+      }
     }
 
     .prayer-icon {
@@ -127,21 +248,20 @@
           <i class="fas fa-church"></i> Parroquia San Antonio de Padua
         </a>
         
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
           <span></span>
           <span></span>
           <span></span>
         </button>
 
-        <nav class="nav-menu" id="navMenu">
+        <nav class="nav-menu" id="navMenu" aria-label="Menú principal">
           <ul class="nav-list">
             <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
             <li><a href="quienes-somos.html" class="nav-link"><i class="fas fa-users"></i> Quiénes Somos</a></li>
             <li><a href="sacramentos.html" class="nav-link"><i class="fas fa-cross"></i> Sacramentos</a></li>
             <li><a href="horarios.html" class="nav-link"><i class="fas fa-clock"></i> Horarios</a></li>
             <li><a href="consejo-pastoral.html" class="nav-link"><i class="fas fa-hands-praying"></i> Consejo Pastoral</a></li>
-            <li><a href="eventos.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
-            <li><a href="noticias.html" class="nav-link"><i class="fas fa-newspaper"></i> Noticias</a></li>
+            <li><a href="noticias.html" class="nav-link"><i class="fas fa-newspaper"></i> Noticias y Eventos</a></li>
             <li><a href="galeria.html" class="nav-link"><i class="fas fa-images"></i> Galería</a></li>
             <li><a href="contacto.html" class="nav-link"><i class="fas fa-envelope"></i> Contacto</a></li>
             <li><a href="donaciones.html" class="nav-link"><i class="fas fa-hand-holding-heart"></i> Donaciones</a></li>
@@ -159,7 +279,7 @@
       </div>
 
       <div class="prayer-categories">
-        <div class="prayer-category" onclick="showPrayer('basic')">
+        <div class="prayer-category" role="button" tabindex="0" data-oracion="basic" aria-controls="prayer-basic">
           <div class="prayer-icon">
             <i class="fas fa-cross"></i>
           </div>
@@ -167,15 +287,15 @@
           <p>Oraciones fundamentales de la tradición católica</p>
         </div>
 
-        <div class="prayer-category" onclick="showPrayer('rosary')">
+        <div class="prayer-category" role="button" tabindex="0" data-oracion="rosary" aria-controls="prayer-rosary">
           <div class="prayer-icon">
-            <i class="fas fa-rosary"></i>
+            <i class="fas fa-hands-praying"></i>
           </div>
           <h3>Santo Rosario</h3>
           <p>Cómo rezar el rosario y misterios</p>
         </div>
 
-        <div class="prayer-category" onclick="showPrayer('family')">
+        <div class="prayer-category" role="button" tabindex="0" data-oracion="family" aria-controls="prayer-family">
           <div class="prayer-icon">
             <i class="fas fa-home"></i>
           </div>
@@ -183,7 +303,7 @@
           <p>Para la familia y el hogar</p>
         </div>
 
-        <div class="prayer-category" onclick="showPrayer('saints')">
+        <div class="prayer-category" role="button" tabindex="0" data-oracion="saints" aria-controls="prayer-saints">
           <div class="prayer-icon">
             <i class="fas fa-hands-praying"></i>
           </div>
@@ -327,13 +447,30 @@
       </div>
 
       <!-- Evangelio del Día -->
-      <div class="daily-gospel">
-        <h2><i class="fas fa-bible"></i> Evangelio del Día</h2>
-        <p class="gospel-reference"><strong>Juan 15:12-17</strong></p>
-        <div class="prayer-text">
-          <p>"Este es mi mandamiento: que se amen los unos a los otros como yo los he amado. Nadie tiene amor más grande que el que da la vida por sus amigos. Ustedes son mis amigos si hacen lo que yo les mando. Ya no los llamo siervos, porque el siervo no sabe lo que hace su señor; a ustedes los he llamado amigos, porque les he dado a conocer todo lo que oí de mi Padre."</p>
+      <div class="daily-gospel" id="evangelioDia">
+        <h2><i class="fas fa-bible"></i> Evangelio de hoy y reflexión</h2>
+        <div class="gospel-layout">
+          <!-- Servicio oficial de evangeli.net para otras webs: cambia solo cada día -->
+          <div class="gospel-frame">
+            <p>Cargando el Evangelio de hoy…</p>
+            <iframe src="https://evangeli.net/evangelio/widget/web" title="Evangelio del día y comentario, de evangeli.net" data-ancho-base="670" loading="lazy" onload="this.previousElementSibling.hidden = true"></iframe>
+          </div>
+          <aside class="gospel-side">
+            <form class="gospel-box" id="otroDia">
+              <h3><label for="fechaEvangelio">Evangelio de otro día</label></h3>
+              <p>Elige una fecha para leerlo con su reflexión.</p>
+              <input type="date" id="fechaEvangelio" required>
+              <button type="submit" class="gospel-btn">Ver ese día</button>
+            </form>
+            <div class="gospel-box">
+              <h3>Para profundizar</h3>
+              <a href="https://www.vaticannews.va/es/evangelio-de-hoy.html" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Lecturas y palabras de los Papas</a>
+              <a href="https://evangeli.net/evangelio/suscripcion" target="_blank" rel="noopener"><i class="fas fa-envelope"></i> Recibir el Evangelio por correo</a>
+              <a href="horarios.html"><i class="fas fa-church"></i> Horarios de misas</a>
+            </div>
+            <p class="gospel-source">Contenido de <a href="https://evangeli.net/evangelio" target="_blank" rel="noopener">evangeli.net – Contemplar el Evangelio de hoy</a></p>
+          </aside>
         </div>
-        <p><em>Reflexión: Jesús nos llama amigos y nos invita a amar como Él nos ama. En nuestro día a día, busquemos oportunidades para mostrar ese amor desinteresado a los demás.</em></p>
       </div>
 
       <!-- Pedido de Oraciones -->
@@ -342,7 +479,7 @@
         <p>¿Tienes alguna intención de oración? Compártela con nosotros y nuestra comunidad orará por ti.</p>
         
         <div class="prayer-intention">
-          <form class="intention-form">
+          <form class="intention-form" data-formulario="Intención de oración">
             <div class="form-group">
               <label for="intentionName">Tu Nombre (Opcional)</label>
               <input type="text" id="intentionName" name="intentionName" placeholder="Nombre">
@@ -367,20 +504,19 @@
 
     <footer>
       <div class="social-links">
-        <a href="https://www.facebook.com/share/1AquunAVcx/" target="_blank" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://www.instagram.com/parro.sanantoniodepadua?igsh=MXRneng4Nzg2MGgzNA==" target="_blank" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://share.google/6GaPNxTyI02Faqd63" target="_blank" class="social-icon" title="X"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="https://youtube.com/@sanantoniodepaduasaac?si=1y1MmxNRH4CD67kN" target="_blank" class="social-icon" title="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="https://www.tiktok.com/@sanantoniodepaduasaac?_r=1&_t=ZM-91NUqaGFZAB" target="_blank" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
-        <a href="#" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.facebook.com/share/1AquunAVcx/" target="_blank" rel="noopener" class="social-icon" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/parro.sanantoniodepadua?igsh=MXRneng4Nzg2MGgzNA==" target="_blank" rel="noopener" class="social-icon" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://x.com/san_saac" target="_blank" rel="noopener" class="social-icon" title="X" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://youtube.com/@sanantoniodepaduasaac?si=1y1MmxNRH4CD67kN" target="_blank" rel="noopener" class="social-icon" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.tiktok.com/@sanantoniodepaduasaac?_r=1&_t=ZM-91NUqaGFZAB" target="_blank" rel="noopener" class="social-icon" title="TikTok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="contacto.html" class="social-icon" title="Contacto" aria-label="Contacto"><i class="fas fa-envelope"></i></a>
       </div>
 
       <div class="footer-content">
         <div class="footer-section">
           <h3>Información</h3>
           <a href="horarios.html">Horarios</a>
-          <a href="eventos.html">Eventos</a>
-          <a href="noticias.html">Noticias</a>
+          <a href="noticias.html">Noticias y Eventos</a>
           <a href="galeria.html">Galería</a>
         </div>
         <div class="footer-section">
@@ -391,37 +527,47 @@
         </div>
         <div class="footer-section">
           <h3>Enlaces Útiles</h3>
-          <a href="https://www.conferenciaepiscopal.org.gt/" target="_blank">Conferencia Episcopal</a>
-          <a href="https://www.vatican.va/content/vatican/es.html" target="_blank">El Vaticano</a>
+          <a href="https://www.conferenciaepiscopal.org.gt/" target="_blank" rel="noopener">Conferencia Episcopal</a>
+          <a href="https://www.vatican.va/content/vatican/es.html" target="_blank" rel="noopener">El Vaticano</a>
           <a href="oraciones.html">Oraciones</a>
           <a href="enlaces.html">Enlaces</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2024 San Antonio de Padua. Todos los derechos reservados.</p>
+        <p>&copy; <span data-anio>2026</span> San Antonio de Padua. Todos los derechos reservados.</p>
         <p>Hecho con <span style="color: #d4a574;">❤</span> para nuestra comunidad</p>
       </div>
     </footer>
   </main>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js?v=20261222d"></script>
   <script>
-    function showPrayer(type) {
-      // Ocultar todos los contenidos de oración
-      document.querySelectorAll('.prayer-content').forEach(content => {
-        content.classList.remove('active');
+    // Muestra la categoría elegida y lleva la vista hasta ella
+    const categorias = document.querySelectorAll('[data-oracion]');
+    function showPrayer(tipo, mover) {
+      document.querySelectorAll('.prayer-content').forEach(c => c.classList.remove('active'));
+      const contenido = document.getElementById(`prayer-${tipo}`);
+      contenido.classList.add('active');
+      categorias.forEach(c => {
+        const elegida = c.dataset.oracion === tipo;
+        c.classList.toggle('elegida', elegida);
+        c.setAttribute('aria-pressed', elegida);
       });
-      
-      // Mostrar el contenido seleccionado
-      document.getElementById(`prayer-${type}`).classList.add('active');
+      if (mover) contenido.scrollIntoView({ block: 'start' });
     }
+    categorias.forEach(c => {
+      c.addEventListener('click', () => showPrayer(c.dataset.oracion, true));
+      c.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showPrayer(c.dataset.oracion, true); }
+      });
+    });
+    showPrayer('basic', false);
 
-    // Manejo del formulario de intenciones
-    document.querySelector('.intention-form').addEventListener('submit', function(e) {
+    // Historial: abre en evangeli.net el día elegido
+    document.getElementById('otroDia').addEventListener('submit', e => {
       e.preventDefault();
-      alert('¡Gracias por compartir tu intención de oración! Nuestra comunidad orará por ti.');
-      this.reset();
+      window.open(`https://evangeli.net/evangelio/dia/${document.getElementById('fechaEvangelio').value}`, '_blank', 'noopener');
     });
   </script>
 </body>

@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Horarios - San Antonio de Padua</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../styles/main.css">
+  <meta name="description" content="Horarios de misas, confesiones, despacho y actividades de la Parroquia San Antonio de Padua.">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta property="og:title" content="Horarios - San Antonio de Padua">
+  <meta property="og:description" content="Horarios de misas, confesiones, despacho y actividades de la Parroquia San Antonio de Padua.">
+  <meta property="og:locale" content="es_GT">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../styles/main.css?v=20261222d">
   <style>
     .schedule-category {
       background: var(--white);
@@ -85,21 +91,20 @@
           <i class="fas fa-church"></i> Parroquia San Antonio de Padua
         </a>
         
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
           <span></span>
           <span></span>
           <span></span>
         </button>
 
-        <nav class="nav-menu" id="navMenu">
+        <nav class="nav-menu" id="navMenu" aria-label="Menú principal">
           <ul class="nav-list">
             <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
             <li><a href="quienes-somos.html" class="nav-link"><i class="fas fa-users"></i> Quiénes Somos</a></li>
             <li><a href="sacramentos.html" class="nav-link"><i class="fas fa-cross"></i> Sacramentos</a></li>
             <li><a href="horarios.html" class="nav-link active"><i class="fas fa-clock"></i> Horarios</a></li>
             <li><a href="consejo-pastoral.html" class="nav-link"><i class="fas fa-hands-praying"></i> Consejo Pastoral</a></li>
-            <li><a href="eventos.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
-            <li><a href="noticias.html" class="nav-link"><i class="fas fa-newspaper"></i> Noticias</a></li>
+            <li><a href="noticias.html" class="nav-link"><i class="fas fa-newspaper"></i> Noticias y Eventos</a></li>
             <li><a href="galeria.html" class="nav-link"><i class="fas fa-images"></i> Galería</a></li>
             <li><a href="contacto.html" class="nav-link"><i class="fas fa-envelope"></i> Contacto</a></li>
             <li><a href="donaciones.html" class="nav-link"><i class="fas fa-hand-holding-heart"></i> Donaciones</a></li>
@@ -134,24 +139,24 @@
           </thead>
           <tbody>
             <tr>
-              <td>Lunes a Viernes</td>
-              <td>7:00 AM y 6:00 PM</td>
-              <td>Misa diaria</td>
+              <td data-label="Día">Lunes a Viernes</td>
+              <td data-label="Horario">7:00 AM y 6:00 PM</td>
+              <td data-label="Notas">Misa diaria</td>
             </tr>
             <tr class="highlight">
-              <td>Sábados</td>
-              <td>7:00 AM y 5:00 PM</td>
-              <td>Misa de precepto (vigilia dominical)</td>
+              <td data-label="Día">Sábados</td>
+              <td data-label="Horario">7:00 AM y 5:00 PM</td>
+              <td data-label="Notas">Misa de precepto (vigilia dominical)</td>
             </tr>
             <tr class="highlight">
-              <td>Domingos</td>
-              <td>7:00 AM, 9:00 AM, 11:00 AM y 6:00 PM</td>
-              <td>Misa dominical</td>
+              <td data-label="Día">Domingos</td>
+              <td data-label="Horario">7:00 AM, 9:00 AM, 11:00 AM y 6:00 PM</td>
+              <td data-label="Notas">Misa dominical</td>
             </tr>
             <tr>
-              <td>Primer Viernes</td>
-              <td>7:00 PM</td>
-              <td>Misa especial con adoración al Santísimo</td>
+              <td data-label="Día">Primer Viernes</td>
+              <td data-label="Horario">7:00 PM</td>
+              <td data-label="Notas">Misa especial con adoración al Santísimo</td>
             </tr>
           </tbody>
         </table>
@@ -170,24 +175,24 @@
           </thead>
           <tbody>
             <tr>
-              <td>Lunes a Viernes</td>
-              <td>30 minutos antes de cada misa</td>
-              <td>Confesionarios</td>
+              <td data-label="Día">Lunes a Viernes</td>
+              <td data-label="Horario">30 minutos antes de cada misa</td>
+              <td data-label="Lugar">Confesionarios</td>
             </tr>
             <tr>
-              <td>Sábados</td>
-              <td>3:00 PM - 4:30 PM</td>
-              <td>Confesionarios</td>
+              <td data-label="Día">Sábados</td>
+              <td data-label="Horario">3:00 PM - 4:30 PM</td>
+              <td data-label="Lugar">Confesionarios</td>
             </tr>
             <tr>
-              <td>Domingos</td>
-              <td>30 minutos antes de cada misa</td>
-              <td>Confesionarios</td>
+              <td data-label="Día">Domingos</td>
+              <td data-label="Horario">30 minutos antes de cada misa</td>
+              <td data-label="Lugar">Confesionarios</td>
             </tr>
             <tr>
-              <td>Por cita</td>
-              <td>Comuníquese con la oficina</td>
-              <td>Despacho parroquial</td>
+              <td data-label="Día">Por cita</td>
+              <td data-label="Horario">Comuníquese con la oficina</td>
+              <td data-label="Lugar">Despacho parroquial</td>
             </tr>
           </tbody>
         </table>
@@ -231,34 +236,34 @@
           </thead>
           <tbody>
             <tr>
-              <td>Catequesis de Niños</td>
-              <td>Sábados</td>
-              <td>8:00 AM - 10:00 AM</td>
-              <td>Salón Parroquial</td>
+              <td data-label="Actividad">Catequesis de Niños</td>
+              <td data-label="Día">Sábados</td>
+              <td data-label="Horario">8:00 AM - 10:00 AM</td>
+              <td data-label="Lugar">Salón Parroquial</td>
             </tr>
             <tr>
-              <td>Grupo de Jóvenes</td>
-              <td>Viernes</td>
-              <td>6:00 PM - 8:00 PM</td>
-              <td>Salón Juvenil</td>
+              <td data-label="Actividad">Grupo de Jóvenes</td>
+              <td data-label="Día">Viernes</td>
+              <td data-label="Horario">6:00 PM - 8:00 PM</td>
+              <td data-label="Lugar">Salón Juvenil</td>
+            </tr>
+            <template data-pendiente="7"><tr>
+              <td data-label="Actividad">Grupo de Oración</td>
+              <td data-label="Día">Miércoles</td>
+              <td data-label="Horario">7:00 PM - 8:30 PM</td>
+              <td data-label="Lugar">Capilla</td>
+            </tr></template>
+            <tr>
+              <td data-label="Actividad">Coro Parroquial</td>
+              <td data-label="Día">Jueves</td>
+              <td data-label="Horario">6:00 PM - 8:00 PM</td>
+              <td data-label="Lugar">Coros</td>
             </tr>
             <tr>
-              <td>Grupo de Oración</td>
-              <td>Miércoles</td>
-              <td>7:00 PM - 8:30 PM</td>
-              <td>Capilla</td>
-            </tr>
-            <tr>
-              <td>Coro Parroquial</td>
-              <td>Jueves</td>
-              <td>6:00 PM - 8:00 PM</td>
-              <td>Coros</td>
-            </tr>
-            <tr>
-              <td>Escuela de Padres</td>
-              <td>Martes</td>
-              <td>5:00 PM - 6:30 PM</td>
-              <td>Salón Parroquial</td>
+              <td data-label="Actividad">Escuela de Padres</td>
+              <td data-label="Día">Martes</td>
+              <td data-label="Horario">5:00 PM - 6:30 PM</td>
+              <td data-label="Lugar">Salón Parroquial</td>
             </tr>
           </tbody>
         </table>
@@ -277,15 +282,15 @@
           </thead>
           <tbody>
             <tr>
-              <td>Primer Viernes</td>
-              <td>7:00 PM - 8:00 PM</td>
-              <td>Adoración con cantos</td>
+              <td data-label="Día">Primer Viernes</td>
+              <td data-label="Horario">7:00 PM - 8:00 PM</td>
+              <td data-label="Actividad">Adoración con cantos</td>
             </tr>
-            <tr>
-              <td>Jueves</td>
-              <td>4:00 PM - 5:00 PM</td>
-              <td>Hora Santa</td>
-            </tr>
+            <template data-pendiente="7"><tr>
+              <td data-label="Día">Jueves</td>
+              <td data-label="Horario">4:00 PM - 5:00 PM</td>
+              <td data-label="Actividad">Hora Santa</td>
+            </tr></template>
           </tbody>
         </table>
       </div>
@@ -307,20 +312,19 @@
 
     <footer>
       <div class="social-links">
-        <a href="https://www.facebook.com/share/1AquunAVcx/" target="_blank" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://www.instagram.com/parro.sanantoniodepadua?igsh=MXRneng4Nzg2MGgzNA==" target="_blank" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://share.google/6GaPNxTyI02Faqd63" target="_blank" class="social-icon" title="X"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="https://youtube.com/@sanantoniodepaduasaac?si=1y1MmxNRH4CD67kN" target="_blank" class="social-icon" title="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="https://www.tiktok.com/@sanantoniodepaduasaac?_r=1&_t=ZM-91NUqaGFZAB" target="_blank" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
-        <a href="#" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.facebook.com/share/1AquunAVcx/" target="_blank" rel="noopener" class="social-icon" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/parro.sanantoniodepadua?igsh=MXRneng4Nzg2MGgzNA==" target="_blank" rel="noopener" class="social-icon" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://x.com/san_saac" target="_blank" rel="noopener" class="social-icon" title="X" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://youtube.com/@sanantoniodepaduasaac?si=1y1MmxNRH4CD67kN" target="_blank" rel="noopener" class="social-icon" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.tiktok.com/@sanantoniodepaduasaac?_r=1&_t=ZM-91NUqaGFZAB" target="_blank" rel="noopener" class="social-icon" title="TikTok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="contacto.html" class="social-icon" title="Contacto" aria-label="Contacto"><i class="fas fa-envelope"></i></a>
       </div>
 
       <div class="footer-content">
         <div class="footer-section">
           <h3>Información</h3>
           <a href="horarios.html">Horarios</a>
-          <a href="eventos.html">Eventos</a>
-          <a href="noticias.html">Noticias</a>
+          <a href="noticias.html">Noticias y Eventos</a>
           <a href="galeria.html">Galería</a>
         </div>
         <div class="footer-section">
@@ -331,20 +335,20 @@
         </div>
         <div class="footer-section">
           <h3>Enlaces Útiles</h3>
-          <a href="https://www.conferenciaepiscopal.org.gt/" target="_blank">Conferencia Episcopal</a>
-          <a href="https://www.vatican.va/content/vatican/es.html" target="_blank">El Vaticano</a>
+          <a href="https://www.conferenciaepiscopal.org.gt/" target="_blank" rel="noopener">Conferencia Episcopal</a>
+          <a href="https://www.vatican.va/content/vatican/es.html" target="_blank" rel="noopener">El Vaticano</a>
           <a href="oraciones.html">Oraciones</a>
           <a href="enlaces.html">Enlaces</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2024 San Antonio de Padua. Todos los derechos reservados.</p>
+        <p>&copy; <span data-anio>2026</span> San Antonio de Padua. Todos los derechos reservados.</p>
         <p>Hecho con <span style="color: #d4a574;">❤</span> para nuestra comunidad</p>
       </div>
     </footer>
   </main>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js?v=20261222d"></script>
 </body>
 </html>

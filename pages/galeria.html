@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Galería - San Antonio de Padua</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../styles/main.css">
+  <meta name="description" content="Galería de fotos y videos de la Parroquia San Antonio de Padua.">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta property="og:title" content="Galería - San Antonio de Padua">
+  <meta property="og:description" content="Galería de fotos y videos de la Parroquia San Antonio de Padua.">
+  <meta property="og:locale" content="es_GT">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../styles/main.css?v=20261222d">
   <style>
     .gallery-controls {
       display: flex;
@@ -28,7 +34,7 @@
 
     .filter-btn:hover, .filter-btn.active {
       background: var(--accent-color);
-      color: var(--white);
+      color: #4A2E16;
     }
 
     .gallery-grid {
@@ -79,6 +85,17 @@
 
     .gallery-item:hover .gallery-overlay {
       transform: translateY(0);
+    }
+
+    /* En pantallas táctiles no hay "hover": el título se ve siempre */
+    @media (hover: none) {
+      .gallery-overlay {
+        transform: none;
+      }
+    }
+
+    .gallery-item:focus-visible .gallery-overlay {
+      transform: none;
     }
 
     .gallery-title {
@@ -308,21 +325,20 @@
           <i class="fas fa-church"></i> Parroquia San Antonio de Padua
         </a>
         
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
           <span></span>
           <span></span>
           <span></span>
         </button>
 
-        <nav class="nav-menu" id="navMenu">
+        <nav class="nav-menu" id="navMenu" aria-label="Menú principal">
           <ul class="nav-list">
             <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
             <li><a href="quienes-somos.html" class="nav-link"><i class="fas fa-users"></i> Quiénes Somos</a></li>
             <li><a href="sacramentos.html" class="nav-link"><i class="fas fa-cross"></i> Sacramentos</a></li>
             <li><a href="horarios.html" class="nav-link"><i class="fas fa-clock"></i> Horarios</a></li>
             <li><a href="consejo-pastoral.html" class="nav-link"><i class="fas fa-hands-praying"></i> Consejo Pastoral</a></li>
-            <li><a href="eventos.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
-            <li><a href="noticias.html" class="nav-link"><i class="fas fa-newspaper"></i> Noticias</a></li>
+            <li><a href="noticias.html" class="nav-link"><i class="fas fa-newspaper"></i> Noticias y Eventos</a></li>
             <li><a href="galeria.html" class="nav-link active"><i class="fas fa-images"></i> Galería</a></li>
             <li><a href="contacto.html" class="nav-link"><i class="fas fa-envelope"></i> Contacto</a></li>
             <li><a href="donaciones.html" class="nav-link"><i class="fas fa-hand-holding-heart"></i> Donaciones</a></li>
@@ -340,6 +356,14 @@
       </div>
 
       <!-- Controles de Filtro -->
+      <div class="content-section galeria-proxima">
+        <h2><i class="fas fa-camera"></i> Muy pronto</h2>
+        <p>Estamos preparando la galería de nuestra comunidad. Mientras tanto, puedes ver las fotos de nuestras celebraciones en Facebook.</p>
+        <a href="https://www.facebook.com/Oficialsanantoniodepadua/photos" target="_blank" rel="noopener" class="upload-btn"><i class="fab fa-facebook"></i> Ver fotos en Facebook</a>
+      </div>
+
+      <!-- PENDIENTE 6: fotos y videos de ejemplo. Oculto; para mostrarlo, quita la etiqueta <template> y su cierre. -->
+      <template data-pendiente="6">
       <div class="gallery-controls">
         <button class="filter-btn active" data-filter="all">Todas</button>
         <button class="filter-btn" data-filter="misas">Misas</button>
@@ -355,7 +379,7 @@
         <h2><i class="fas fa-camera"></i> Fotos</h2>
         <div class="gallery-grid" id="photoGallery">
           <!-- Item 1 -->
-          <div class="gallery-item" data-category="misas" data-index="0">
+          <div class="gallery-item" role="button" tabindex="0" data-category="misas" data-index="0">
             <div class="gallery-image-placeholder" style="background: linear-gradient(135deg, #C9B89A, #D4C4A8); display: flex; align-items: center; justify-content: center; height: 100%; color: var(--white); font-size: 3rem;">
               <i class="fas fa-church"></i>
             </div>
@@ -366,7 +390,7 @@
           </div>
 
           <!-- Item 2 -->
-          <div class="gallery-item" data-category="bautizos" data-index="1">
+          <div class="gallery-item" role="button" tabindex="0" data-category="bautizos" data-index="1">
             <div class="gallery-image-placeholder" style="background: linear-gradient(135deg, #87CEEB, #4682B4); display: flex; align-items: center; justify-content: center; height: 100%; color: var(--white); font-size: 3rem;">
               <i class="fas fa-water"></i>
             </div>
@@ -377,7 +401,7 @@
           </div>
 
           <!-- Item 3 -->
-          <div class="gallery-item" data-category="matrimonios" data-index="2">
+          <div class="gallery-item" role="button" tabindex="0" data-category="matrimonios" data-index="2">
             <div class="gallery-image-placeholder" style="background: linear-gradient(135deg, #FFB6C1, #FF69B4); display: flex; align-items: center; justify-content: center; height: 100%; color: var(--white); font-size: 3rem;">
               <i class="fas fa-ring"></i>
             </div>
@@ -388,7 +412,7 @@
           </div>
 
           <!-- Item 4 -->
-          <div class="gallery-item" data-category="eventos" data-index="3">
+          <div class="gallery-item" role="button" tabindex="0" data-category="eventos" data-index="3">
             <div class="gallery-image-placeholder" style="background: linear-gradient(135deg, #98FB98, #32CD32); display: flex; align-items: center; justify-content: center; height: 100%; color: var(--white); font-size: 3rem;">
               <i class="fas fa-users"></i>
             </div>
@@ -399,7 +423,7 @@
           </div>
 
           <!-- Item 5 -->
-          <div class="gallery-item" data-category="festividades" data-index="4">
+          <div class="gallery-item" role="button" tabindex="0" data-category="festividades" data-index="4">
             <div class="gallery-image-placeholder" style="background: linear-gradient(135deg, #FFD700, #FFA500); display: flex; align-items: center; justify-content: center; height: 100%; color: var(--white); font-size: 3rem;">
               <i class="fas fa-star"></i>
             </div>
@@ -410,7 +434,7 @@
           </div>
 
           <!-- Item 6 -->
-          <div class="gallery-item" data-category="comunidad" data-index="5">
+          <div class="gallery-item" role="button" tabindex="0" data-category="comunidad" data-index="5">
             <div class="gallery-image-placeholder" style="background: linear-gradient(135deg, #DDA0DD, #BA55D3); display: flex; align-items: center; justify-content: center; height: 100%; color: var(--white); font-size: 3rem;">
               <i class="fas fa-hands-helping"></i>
             </div>
@@ -421,7 +445,7 @@
           </div>
 
           <!-- Item 7 -->
-          <div class="gallery-item" data-category="misas" data-index="6">
+          <div class="gallery-item" role="button" tabindex="0" data-category="misas" data-index="6">
             <div class="gallery-image-placeholder" style="background: linear-gradient(135deg, #F0E68C, #DAA520); display: flex; align-items: center; justify-content: center; height: 100%; color: var(--white); font-size: 3rem;">
               <i class="fas fa-cross"></i>
             </div>
@@ -432,7 +456,7 @@
           </div>
 
           <!-- Item 8 -->
-          <div class="gallery-item" data-category="eventos" data-index="7">
+          <div class="gallery-item" role="button" tabindex="0" data-category="eventos" data-index="7">
             <div class="gallery-image-placeholder" style="background: linear-gradient(135deg, #87CEFA, #1E90FF); display: flex; align-items: center; justify-content: center; height: 100%; color: var(--white); font-size: 3rem;">
               <i class="fas fa-music"></i>
             </div>
@@ -501,6 +525,7 @@
           </div>
         </div>
       </div>
+      </template>
 
       <!-- Sección para Compartir Fotos -->
       <div class="upload-section">
@@ -532,12 +557,14 @@
     </div>
 
     <!-- Modal para imagen ampliada -->
-    <div id="imageModal" class="modal">
+    <!-- PENDIENTE 6: visor de fotos. Oculto; para mostrarlo, quita la etiqueta <template> y su cierre. -->
+      <template data-pendiente="6">
+      <div id="imageModal" class="modal">
       <span class="close-modal">&times;</span>
-      <button class="nav-btn prev-btn" id="prevBtn">
+      <button class="nav-btn prev-btn" id="prevBtn" type="button" aria-label="Anterior">
         <i class="fas fa-chevron-left"></i>
       </button>
-      <button class="nav-btn next-btn" id="nextBtn">
+      <button class="nav-btn next-btn" id="nextBtn" type="button" aria-label="Siguiente">
         <i class="fas fa-chevron-right"></i>
       </button>
       <div class="modal-content">
@@ -550,23 +577,23 @@
         </div>
       </div>
     </div>
+      </template>
 
     <footer>
       <div class="social-links">
-        <a href="https://www.facebook.com/share/1AquunAVcx/" target="_blank" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://www.instagram.com/parro.sanantoniodepadua?igsh=MXRneng4Nzg2MGgzNA==" target="_blank" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://share.google/6GaPNxTyI02Faqd63" target="_blank" class="social-icon" title="X"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="https://youtube.com/@sanantoniodepaduasaac?si=1y1MmxNRH4CD67kN" target="_blank" class="social-icon" title="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="https://www.tiktok.com/@sanantoniodepaduasaac?_r=1&_t=ZM-91NUqaGFZAB" target="_blank" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
-        <a href="#" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.facebook.com/share/1AquunAVcx/" target="_blank" rel="noopener" class="social-icon" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/parro.sanantoniodepadua?igsh=MXRneng4Nzg2MGgzNA==" target="_blank" rel="noopener" class="social-icon" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://x.com/san_saac" target="_blank" rel="noopener" class="social-icon" title="X" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://youtube.com/@sanantoniodepaduasaac?si=1y1MmxNRH4CD67kN" target="_blank" rel="noopener" class="social-icon" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.tiktok.com/@sanantoniodepaduasaac?_r=1&_t=ZM-91NUqaGFZAB" target="_blank" rel="noopener" class="social-icon" title="TikTok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="contacto.html" class="social-icon" title="Contacto" aria-label="Contacto"><i class="fas fa-envelope"></i></a>
       </div>
 
       <div class="footer-content">
         <div class="footer-section">
           <h3>Información</h3>
           <a href="horarios.html">Horarios</a>
-          <a href="eventos.html">Eventos</a>
-          <a href="noticias.html">Noticias</a>
+          <a href="noticias.html">Noticias y Eventos</a>
           <a href="galeria.html">Galería</a>
         </div>
         <div class="footer-section">
@@ -577,21 +604,23 @@
         </div>
         <div class="footer-section">
           <h3>Enlaces Útiles</h3>
-          <a href="https://www.conferenciaepiscopal.org.gt/" target="_blank">Conferencia Episcopal</a>
-          <a href="https://www.vatican.va/content/vatican/es.html" target="_blank">El Vaticano</a>
+          <a href="https://www.conferenciaepiscopal.org.gt/" target="_blank" rel="noopener">Conferencia Episcopal</a>
+          <a href="https://www.vatican.va/content/vatican/es.html" target="_blank" rel="noopener">El Vaticano</a>
           <a href="oraciones.html">Oraciones</a>
           <a href="enlaces.html">Enlaces</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2024 San Antonio de Padua. Todos los derechos reservados.</p>
+        <p>&copy; <span data-anio>2026</span> San Antonio de Padua. Todos los derechos reservados.</p>
         <p>Hecho con <span style="color: #d4a574;">❤</span> para nuestra comunidad</p>
       </div>
     </footer>
   </main>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js?v=20261222d"></script>
+  <!-- PENDIENTE 6: programa de la galería; se activa junto con las fotos -->
+  <template data-pendiente="6">
   <script>
     // Filtrado de galería
     const filterButtons = document.querySelectorAll('.filter-btn');
@@ -650,10 +679,17 @@
           category === 'all' || img.getAttribute('data-category') === category
         );
         
-        currentIndex = parseInt(item.getAttribute('data-index'));
+        currentIndex = currentItems.indexOf(item);   // posición dentro del filtro activo
         openModal(currentIndex);
       });
     });
+
+    galleryItems.forEach(item => item.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); }
+    }));
+
+    // Con la foto abierta, la página de atrás no se desplaza (y no se mueve de lugar)
+    ['wheel', 'touchmove'].forEach(t => modal.addEventListener(t, e => e.preventDefault(), { passive: false }));
 
     function openModal(index) {
       const item = currentItems[index];
@@ -663,8 +699,7 @@
       modalTitle.textContent = title;
       modalDate.textContent = date;
       modal.style.display = 'block';
-      document.body.style.overflow = 'hidden';
-    }
+          }
 
     // Navegación del modal
     prevBtn.addEventListener('click', () => {
@@ -680,15 +715,13 @@
     // Cerrar modal
     closeModal.addEventListener('click', () => {
       modal.style.display = 'none';
-      document.body.style.overflow = 'auto';
     });
 
     // Cerrar modal al hacer clic fuera
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
         modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
-      }
+        }
     });
 
     // Navegación con teclado
@@ -696,8 +729,7 @@
       if (modal.style.display === 'block') {
         if (e.key === 'Escape') {
           modal.style.display = 'none';
-          document.body.style.overflow = 'auto';
-        } else if (e.key === 'ArrowLeft') {
+            } else if (e.key === 'ArrowLeft') {
           currentIndex = (currentIndex - 1 + currentItems.length) % currentItems.length;
           openModal(currentIndex);
         } else if (e.key === 'ArrowRight') {
@@ -712,5 +744,6 @@
       filterGallery('all');
     });
   </script>
+  </template>
 </body>
 </html>

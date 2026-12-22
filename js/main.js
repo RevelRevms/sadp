@@ -16,6 +16,7 @@ let introControl = null;
 function startTransition(ms = 1500) {
   if (introTerminada) return;
   introTerminada = true;
+  document.documentElement.classList.remove('en-intro');
   welcome.style.transitionDuration = ms + 'ms';
   welcome.classList.add('fade-out');
   main.classList.add('show');
@@ -38,7 +39,7 @@ function debeVerseIntro() {
 function cargarIntro() {
   return Promise.all(['three.min.js', 'assets.js', 'textos.js', 'intro.js'].map(f => new Promise((ok, no) => {
     const s = document.createElement('script');
-    s.src = 'js/intro/' + f;
+    s.src = 'js/intro/' + f + '?v=20261222d';
     s.charset = 'utf-8';
     s.async = false;
     s.onload = ok;
@@ -49,6 +50,7 @@ function cargarIntro() {
 
 if (welcome && introCanvas) {
   if (debeVerseIntro()) {
+    document.documentElement.classList.add('en-intro');
     introSkip.addEventListener('click', () => {
       if (introTerminada) return;
       introSaltada = true;
@@ -79,37 +81,167 @@ if (welcome && introCanvas) {
   }
 }
 
-// Menú Hamburguesa
+// ===== Menú =====
 const menuToggle = document.getElementById('menuToggle');
 const navMenu = document.getElementById('navMenu');
 
 if (menuToggle && navMenu) {
-  menuToggle.addEventListener('click', () => {
-    menuToggle.classList.toggle('active');
-    navMenu.classList.toggle('active');
-    
-    // Prevenir scroll del body cuando el menú está abierto
-    document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
-  });
+  // Fondo oscuro detrás del menú
+  const overlay = document.createElement('div');
+  overlay.className = 'menu-overlay';
+  main.appendChild(overlay);
 
-  // Cerrar menú al hacer clic en un enlace
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      menuToggle.classList.remove('active');
-      navMenu.classList.remove('active');
-      document.body.style.overflow = '';
-    });
-  });
+  const abierto = () => navMenu.classList.contains('active');
+  function menu(abrir, devolverFoco = true) {
+    if (abrir === abierto()) return;
+    [menuToggle, navMenu, overlay].forEach(e => e.classList.toggle('active', abrir));
+    menuToggle.setAttribute('aria-expanded', abrir);
+    menuToggle.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+    if (!abrir && devolverFoco) menuToggle.focus({ preventScroll: true });
+  }
 
-  // Cerrar menú al hacer clic fuera
-  document.addEventListener('click', (e) => {
-    if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
-      menuToggle.classList.remove('active');
-      navMenu.classList.remove('active');
-      document.body.style.overflow = '';
+  menuToggle.addEventListener('click', () => menu(!abierto()));
+  overlay.addEventListener('click', () => menu(false));
+  navMenu.addEventListener('click', e => { if (e.target.closest('.nav-link')) menu(false, false); });
+
+  // La página de atrás no se desplaza, pero su barra se queda: así nada cambia de lugar.
+  ['wheel', 'touchmove'].forEach(t => overlay.addEventListener(t, e => e.preventDefault(), { passive: false }));
+
+  document.addEventListener('keydown', e => {
+    if (!abierto()) return;
+    if (e.key === 'Escape') menu(false);
+    if (e.key === 'Tab') {   // el foco se queda dentro del menú mientras está abierto
+      const foco = [menuToggle, ...navMenu.querySelectorAll('a')], i = foco.indexOf(document.activeElement);
+      const sig = e.shiftKey ? i - 1 : i + 1;
+      e.preventDefault();
+      foco[(sig + foco.length) % foco.length].focus();
     }
   });
 }
+
+// ===== Formularios =====
+// Los mensajes llegan por correo mediante Web3Forms (https://web3forms.com).
+// 1. Entra ahí y escribe el correo de la parroquia: te llega una "Access Key".
+// 2. Pégala entre las comillas. No es una contraseña: puede quedar visible.
+// Mientras esté vacía, el sitio avisa que el formulario no está habilitado.
+const CLAVE_FORMULARIOS = '';
+const FACEBOOK_PARROQUIA = 'https://www.facebook.com/Oficialsanantoniodepadua';
+const ENLACE_FACEBOOK = `<a href="${FACEBOOK_PARROQUIA}" target="_blank" rel="noopener">Facebook</a>`;
+
+document.querySelectorAll('form[data-formulario]').forEach(form => {
+  const trampa = document.createElement('input');
+  Object.assign(trampa, { type: 'checkbox', name: 'botcheck', className: 'campo-trampa', tabIndex: -1 });
+  trampa.setAttribute('aria-hidden', 'true');
+  form.appendChild(trampa);
+
+  const aviso = document.createElement('div');
+  aviso.setAttribute('role', 'status');
+  const avisar = (html, exito) => {
+    aviso.className = 'aviso-formulario' + (exito ? ' exito' : '');
+    aviso.innerHTML = html;
+    form.appendChild(aviso);
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!CLAVE_FORMULARIOS) {
+      avisar(`Este formulario aún no está habilitado, así que <strong>tu mensaje no se envió</strong>. Tu texto sigue aquí para que puedas copiarlo. Mientras tanto, escríbenos por ${ENLACE_FACEBOOK} o acércate al despacho parroquial.`);
+      return;
+    }
+    const datos = { access_key: CLAVE_FORMULARIOS, subject: form.dataset.formulario, from_name: 'Sitio web de la parroquia' };
+    [...form.elements].forEach(c => {
+      if (!c.name || c === trampa) return;
+      if (c.name === 'email') { datos.email = c.value.trim(); return; }   // para poder responder directo
+      const nombre = (form.querySelector(`label[for="${c.id}"]`) || c.closest('label')).textContent.replace(/[*\s]+/g, ' ').trim();
+      datos[nombre] = c.type === 'checkbox' ? (c.checked ? 'Sí' : 'No') : c.tagName === 'SELECT' ? c.options[c.selectedIndex].text : c.value.trim() || '(sin llenar)';
+    });
+    if (trampa.checked) datos.botcheck = true;
+
+    const boton = form.querySelector('[type="submit"]');
+    boton.disabled = true;
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(datos)
+      });
+      const j = await r.json();
+      if (!r.ok || !j.success) throw new Error(j.message);
+      form.reset();
+      avisar('<strong>Tu mensaje fue enviado.</strong> Gracias por escribirnos.', true);
+    } catch (err) {
+      avisar(`<strong>No se pudo enviar tu mensaje.</strong> Tu texto sigue aquí: inténtalo de nuevo en unos minutos o escríbenos por ${ENLACE_FACEBOOK}.`);
+    } finally {
+      boton.disabled = false;
+    }
+  });
+});
+
+// ===== Publicaciones de Facebook =====
+// Facebook usa dos diseños y cada uno muestra las publicaciones con una opción distinta:
+//   normal : "show_posts", y se recorta el encabezado para ver sólo el contenido
+//   alterna: "tabs=timeline", completa (por si Facebook cambia el diseño de la página)
+const FB_ENCABEZADO = 70;   // px que ocupa el encabezado en la vista normal
+document.querySelectorAll('[data-facebook]').forEach(caja => {
+  const alto = window.innerWidth < 768 ? 700 : 950;   // alto visible en la página
+  let alterna = false;
+  let marco = null;
+  let base = 0;
+
+  const ventana = document.createElement('div');
+  ventana.className = 'facebook-window';
+  ventana.style.height = `${alto}px`;
+  const boton = document.createElement('button');
+  boton.type = 'button';
+  boton.className = 'facebook-switch';
+  boton.textContent = '¿No aparecen las publicaciones? Cambiar vista';
+  caja.append(ventana, boton);
+
+  // Facebook no pasa de 500 px de ancho: para llenar el espacio, se amplía por escala
+  function acomodar() {
+    const disponible = caja.clientWidth;
+    const nueva = Math.max(180, Math.min(500, Math.floor(disponible)));
+    const escala = Math.max(1, Math.min(1.45, disponible / 500));
+    const recorte = alterna ? 0 : FB_ENCABEZADO;
+    const altoMarco = Math.ceil(alto / escala) + recorte;
+    if (!marco || nueva !== base) {
+      base = nueva;
+      marco = document.createElement('iframe');
+      marco.title = 'Publicaciones recientes de la parroquia en Facebook';
+      marco.loading = 'lazy';
+      marco.allow = 'encrypted-media; picture-in-picture; web-share';
+      marco.allowFullscreen = true;
+      marco.src = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(FACEBOOK_PARROQUIA)}&${alterna ? 'tabs=timeline' : 'show_posts=true'}&width=${base}&height=${altoMarco}&small_header=true&hide_cover=true&show_facepile=false&adapt_container_width=true&locale=es_LA`;
+      ventana.replaceChildren(marco);
+    }
+    ventana.style.width = `${Math.floor(base * escala)}px`;
+    marco.style.width = `${base}px`;
+    marco.style.height = `${altoMarco}px`;
+    marco.style.transform = `translateY(${-recorte * escala}px) scale(${escala})`;
+  }
+  boton.addEventListener('click', () => { alterna = !alterna; marco = null; acomodar(); });
+  acomodar();
+  let espera;
+  window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(acomodar, 200); });
+});
+
+// ===== Marcos externos que llenan su espacio =====
+// data-ancho-base: ancho para el que fue hecho el contenido. Si hay más lugar, se amplía.
+document.querySelectorAll('iframe[data-ancho-base]').forEach(marco => {
+  const base = Number(marco.dataset.anchoBase);
+  function ampliar() {
+    const caja = marco.parentElement;
+    const escala = Math.max(1, Math.min(1.5, caja.clientWidth / base));
+    marco.style.width = `${caja.clientWidth / escala}px`;
+    marco.style.height = `${caja.clientHeight / escala}px`;
+    marco.style.transform = `scale(${escala})`;
+  }
+  ampliar();
+  window.addEventListener('resize', ampliar);
+});
+
+// Año del pie de página
+document.querySelectorAll('[data-anio]').forEach(e => { e.textContent = new Date().getFullYear(); });
 
 // Observer para el footer
 const footer = document.querySelector('footer');
@@ -162,18 +294,3 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
-
-// Precargar imágenes importantes
-function preloadImages() {
-  const images = [
-    'images/sadp.png'
-  ];
-  
-  images.forEach(src => {
-    const img = new Image();
-    img.src = src;
-  });
-}
-
-// Ejecutar precarga
-preloadImages();

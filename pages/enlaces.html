@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Enlaces - San Antonio de Padua</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../styles/main.css">
+  <meta name="description" content="Enlaces y recursos católicos recomendados por la Parroquia San Antonio de Padua.">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta property="og:title" content="Enlaces - San Antonio de Padua">
+  <meta property="og:description" content="Enlaces y recursos católicos recomendados por la Parroquia San Antonio de Padua.">
+  <meta property="og:locale" content="es_GT">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../styles/main.css?v=20261222d">
   <style>
     .links-categories {
       display: grid;
@@ -119,21 +125,20 @@
           <i class="fas fa-church"></i> Parroquia San Antonio de Padua
         </a>
         
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
           <span></span>
           <span></span>
           <span></span>
         </button>
 
-        <nav class="nav-menu" id="navMenu">
+        <nav class="nav-menu" id="navMenu" aria-label="Menú principal">
           <ul class="nav-list">
             <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Inicio</a></li>
             <li><a href="quienes-somos.html" class="nav-link"><i class="fas fa-users"></i> Quiénes Somos</a></li>
             <li><a href="sacramentos.html" class="nav-link"><i class="fas fa-cross"></i> Sacramentos</a></li>
             <li><a href="horarios.html" class="nav-link"><i class="fas fa-clock"></i> Horarios</a></li>
             <li><a href="consejo-pastoral.html" class="nav-link"><i class="fas fa-hands-praying"></i> Consejo Pastoral</a></li>
-            <li><a href="eventos.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
-            <li><a href="noticias.html" class="nav-link"><i class="fas fa-newspaper"></i> Noticias</a></li>
+            <li><a href="noticias.html" class="nav-link"><i class="fas fa-newspaper"></i> Noticias y Eventos</a></li>
             <li><a href="galeria.html" class="nav-link"><i class="fas fa-images"></i> Galería</a></li>
             <li><a href="contacto.html" class="nav-link"><i class="fas fa-envelope"></i> Contacto</a></li>
             <li><a href="donaciones.html" class="nav-link"><i class="fas fa-hand-holding-heart"></i> Donaciones</a></li>
@@ -166,21 +171,21 @@
           </div>
           <ul class="link-list">
             <li class="link-item">
-              <a href="https://www.vatican.va/content/vatican/es.html" target="_blank">
-                <i class="fas fa-vatican"></i>
+              <a href="https://www.vatican.va/content/vatican/es.html" target="_blank" rel="noopener">
+                <i class="fas fa-landmark-dome"></i>
                 <span>Santa Sede - El Vaticano</span>
               </a>
               <div class="link-description">Sitio oficial de la Santa Sede con documentos, noticias y recursos del Papa</div>
             </li>
             <li class="link-item">
-              <a href="https://www.vaticannews.va/es.html" target="_blank">
+              <a href="https://www.vaticannews.va/es.html" target="_blank" rel="noopener">
                 <i class="fas fa-newspaper"></i>
                 <span>Vatican News</span>
               </a>
               <div class="link-description">Medio de comunicación oficial de la Santa Sede</div>
             </li>
             <li class="link-item">
-              <a href="https://www.clerus.org/" target="_blank">
+              <a href="https://www.clerus.org/" target="_blank" rel="noopener">
                 <i class="fas fa-users"></i>
                 <span>Congregación para el Clero</span>
               </a>
@@ -199,25 +204,25 @@
           </div>
           <ul class="link-list">
             <li class="link-item">
-              <a href="https://www.iglesiacatolica.org.gt/" target="_blank">
+              <a href="https://www.iglesiacatolica.org.gt/" target="_blank" rel="noopener">
                 <i class="fas fa-landmark"></i>
                 <span>Conferencia Episcopal de Guatemala</span>
               </a>
               <div class="link-description">Sitio oficial de los obispos de Guatemala</div>
             </li>
             <li class="link-item">
-              <a href="https://www.arquidiocesisdeguatemala.org/" target="_blank">
+              <a href="https://www.arquidiocesisdeguatemala.org/" target="_blank" rel="noopener">
                 <i class="fas fa-archway"></i>
                 <span>Arquidiócesis de Guatemala</span>
               </a>
               <div class="link-description">Información de la arquidiócesis primada</div>
             </li>
             <li class="link-item">
-              <a href="https://www.facebook.com/p/Vicar%C3%ADa-Episcopal-de-Sacatep%C3%A9quez-100069181298861/?locale=es_LA" target="_blank">
+              <a href="https://www.facebook.com/p/Vicar%C3%ADa-Episcopal-de-Sacatep%C3%A9quez-100069181298861/?locale=es_LA" target="_blank" rel="noopener">
                 <i class="fab fa-facebook"></i>
-                <span>Vicaria Episcopal de Sacatepéquez</span>
+                <span>Vicaría Episcopal de Sacatepéquez</span>
               </a>
-              <div class="link-description">Nuestra vicaria episcopal en Facebook</div>
+              <div class="link-description">Nuestra vicaría episcopal en Facebook</div>
             </li>
           </ul>
         </div>
@@ -232,21 +237,21 @@
           </div>
           <ul class="link-list">
             <li class="link-item">
-              <a href="https://www.vatican.va/archive/ESL0506/_INDEX.HTM" target="_blank">
+              <a href="https://www.vatican.va/archive/ESL0506/_INDEX.HTM" target="_blank" rel="noopener">
                 <i class="fas fa-book"></i>
-                <span>Biblia de la Vatican.va</span>
+                <span>Biblia en Vatican.va</span>
               </a>
               <div class="link-description">Biblia completa en el sitio del Vaticano</div>
             </li>
             <li class="link-item">
-              <a href="https://www.ewtn.com/es/biblia" target="_blank">
+              <a href="https://www.ewtn.com/es/biblia" target="_blank" rel="noopener">
                 <i class="fas fa-cross"></i>
                 <span>EWTN - Biblia</span>
               </a>
               <div class="link-description">Recursos bíblicos de EWTN</div>
             </li>
             <li class="link-item">
-              <a href="https://www.aciprensa.com/biblia/" target="_blank">
+              <a href="https://www.aciprensa.com/biblia/" target="_blank" rel="noopener">
                 <i class="fas fa-pray"></i>
                 <span>ACI Prensa - Biblia</span>
               </a>
@@ -265,21 +270,21 @@
           </div>
           <ul class="link-list">
             <li class="link-item">
-              <a href="https://www.ewtn.com/es" target="_blank">
+              <a href="https://www.ewtn.com/es" target="_blank" rel="noopener">
                 <i class="fas fa-satellite-dish"></i>
                 <span>EWTN Español</span>
               </a>
               <div class="link-description">Televisión católica mundial</div>
             </li>
             <li class="link-item">
-              <a href="https://www.aciprensa.com/" target="_blank">
+              <a href="https://www.aciprensa.com/" target="_blank" rel="noopener">
                 <i class="fas fa-newspaper"></i>
                 <span>ACI Prensa</span>
               </a>
               <div class="link-description">Agencia de noticias católicas</div>
             </li>
             <li class="link-item">
-              <a href="https://www.religionenlibertad.com/" target="_blank">
+              <a href="https://www.religionenlibertad.com/" target="_blank" rel="noopener">
                 <i class="fas fa-feather-alt"></i>
                 <span>Religión en Libertad</span>
               </a>
@@ -298,21 +303,21 @@
           </div>
           <ul class="link-list">
             <li class="link-item">
-              <a href="https://www.corazones.org/" target="_blank">
+              <a href="https://www.corazones.org/" target="_blank" rel="noopener">
                 <i class="fas fa-heart"></i>
                 <span>Corazones.org</span>
               </a>
               <div class="link-description">Enciclopedia católica en línea</div>
             </li>
             <li class="link-item">
-              <a href="https://www.enciclopediacatolica.com/" target="_blank">
+              <a href="https://www.enciclopediacatolica.com/" target="_blank" rel="noopener">
                 <i class="fas fa-book-open"></i>
                 <span>Enciclopedia Católica</span>
               </a>
               <div class="link-description">Recursos de doctrina católica</div>
             </li>
             <li class="link-item">
-              <a href="https://www.mercaba.org/" target="_blank">
+              <a href="https://www.mercaba.org/" target="_blank" rel="noopener">
                 <i class="fas fa-praying-hands"></i>
                 <span>Mercaba</span>
               </a>
@@ -331,21 +336,21 @@
           </div>
           <ul class="link-list">
             <li class="link-item">
-              <a href="https://www.sanctuaire-lourdes.fr/" target="_blank">
+              <a href="https://www.sanctuaire-lourdes.fr/" target="_blank" rel="noopener">
                 <i class="fas fa-mountain"></i>
                 <span>Lourdes</span>
               </a>
               <div class="link-description">Santuario de Nuestra Señora de Lourdes</div>
             </li>
             <li class="link-item">
-              <a href="https://www.fatima.pt/es" target="_blank">
+              <a href="https://www.fatima.pt/es" target="_blank" rel="noopener">
                 <i class="fas fa-sun"></i>
                 <span>Fátima</span>
               </a>
               <div class="link-description">Santuario de Nuestra Señora de Fátima</div>
             </li>
             <li class="link-item">
-              <a href="https://www.santuarioguadalupe.org.mx/" target="_blank">
+              <a href="https://www.santuarioguadalupe.org.mx/" target="_blank" rel="noopener">
                 <i class="fas fa-star"></i>
                 <span>Guadalupe</span>
               </a>
@@ -364,15 +369,15 @@
             </div>
             <h3>La Biblia App</h3>
             <p>Biblia completa en español con planes de lectura</p>
-            <a href="#" style="color: var(--secondary-color);">Descargar</a>
+            <small>Búscala por su nombre en la tienda de aplicaciones de tu teléfono</small>
           </div>
           <div class="app-link">
             <div class="app-icon">
-              <i class="fas fa-rosary"></i>
+              <i class="fas fa-hands-praying"></i>
             </div>
             <h3>Rosario App</h3>
             <p>Guía para rezar el rosario con misterios</p>
-            <a href="#" style="color: var(--secondary-color);">Descargar</a>
+            <small>Búscala por su nombre en la tienda de aplicaciones de tu teléfono</small>
           </div>
           <div class="app-link">
             <div class="app-icon">
@@ -380,7 +385,7 @@
             </div>
             <h3>iBreviary</h3>
             <p>Liturgia de las Horas completo</p>
-            <a href="#" style="color: var(--secondary-color);">Descargar</a>
+            <small>Búscala por su nombre en la tienda de aplicaciones de tu teléfono</small>
           </div>
           <div class="app-link">
             <div class="app-icon">
@@ -388,7 +393,7 @@
             </div>
             <h3>EWTN</h3>
             <p>Contenido católico y transmisiones en vivo</p>
-            <a href="#" style="color: var(--secondary-color);">Descargar</a>
+            <small>Búscala por su nombre en la tienda de aplicaciones de tu teléfono</small>
           </div>
         </div>
       </div>
@@ -399,17 +404,17 @@
           <div class="card">
             <h3><i class="fas fa-file-pdf"></i> Documentos</h3>
             <ul>
-              <li><a href="#" style="color: var(--secondary-color);">Catecismo de la Iglesia Católica</a></li>
-              <li><a href="#" style="color: var(--secondary-color);">Compendio del Catecismo</a></li>
-              <li><a href="#" style="color: var(--secondary-color);">Documentos del Concilio Vaticano II</a></li>
+              <li><a href="https://www.vatican.va/archive/catechism_sp/index_sp.html" target="_blank" rel="noopener" style="color: var(--secondary-color);">Catecismo de la Iglesia Católica</a></li>
+              <li><a href="https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html" target="_blank" rel="noopener" style="color: var(--secondary-color);">Compendio del Catecismo</a></li>
+              <li><a href="https://www.vatican.va/archive/hist_councils/ii_vatican_council/index_sp.htm" target="_blank" rel="noopener" style="color: var(--secondary-color);">Documentos del Concilio Vaticano II</a></li>
             </ul>
           </div>
           <div class="card">
             <h3><i class="fas fa-audio-description"></i> Audio y Video</h3>
             <ul>
-              <li><a href="#" style="color: var(--secondary-color);">Conferencias y retiros</a></li>
-              <li><a href="#" style="color: var(--secondary-color);">Música católica</a></li>
-              <li><a href="#" style="color: var(--secondary-color);">Catequesis en audio</a></li>
+              <li>Conferencias y retiros <small>(próximamente)</small></li>
+              <li>Música católica <small>(próximamente)</small></li>
+              <li>Catequesis en audio <small>(próximamente)</small></li>
             </ul>
           </div>
         </div>
@@ -418,20 +423,19 @@
 
     <footer>
       <div class="social-links">
-        <a href="https://www.facebook.com/share/1AquunAVcx/" target="_blank" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://www.instagram.com/parro.sanantoniodepadua?igsh=MXRneng4Nzg2MGgzNA==" target="_blank" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://share.google/6GaPNxTyI02Faqd63" target="_blank" class="social-icon" title="X"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="https://youtube.com/@sanantoniodepaduasaac?si=1y1MmxNRH4CD67kN" target="_blank" class="social-icon" title="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="https://www.tiktok.com/@sanantoniodepaduasaac?_r=1&_t=ZM-91NUqaGFZAB" target="_blank" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
-        <a href="#" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.facebook.com/share/1AquunAVcx/" target="_blank" rel="noopener" class="social-icon" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/parro.sanantoniodepadua?igsh=MXRneng4Nzg2MGgzNA==" target="_blank" rel="noopener" class="social-icon" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://x.com/san_saac" target="_blank" rel="noopener" class="social-icon" title="X" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://youtube.com/@sanantoniodepaduasaac?si=1y1MmxNRH4CD67kN" target="_blank" rel="noopener" class="social-icon" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.tiktok.com/@sanantoniodepaduasaac?_r=1&_t=ZM-91NUqaGFZAB" target="_blank" rel="noopener" class="social-icon" title="TikTok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="contacto.html" class="social-icon" title="Contacto" aria-label="Contacto"><i class="fas fa-envelope"></i></a>
       </div>
 
       <div class="footer-content">
         <div class="footer-section">
           <h3>Información</h3>
           <a href="horarios.html">Horarios</a>
-          <a href="eventos.html">Eventos</a>
-          <a href="noticias.html">Noticias</a>
+          <a href="noticias.html">Noticias y Eventos</a>
           <a href="galeria.html">Galería</a>
         </div>
         <div class="footer-section">
@@ -442,20 +446,20 @@
         </div>
         <div class="footer-section">
           <h3>Enlaces Útiles</h3>
-          <a href="https://www.conferenciaepiscopal.org.gt/" target="_blank">Conferencia Episcopal</a>
-          <a href="https://www.vatican.va/content/vatican/es.html" target="_blank">El Vaticano</a>
+          <a href="https://www.conferenciaepiscopal.org.gt/" target="_blank" rel="noopener">Conferencia Episcopal</a>
+          <a href="https://www.vatican.va/content/vatican/es.html" target="_blank" rel="noopener">El Vaticano</a>
           <a href="oraciones.html">Oraciones</a>
           <a href="enlaces.html">Enlaces</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2024 San Antonio de Padua. Todos los derechos reservados.</p>
+        <p>&copy; <span data-anio>2026</span> San Antonio de Padua. Todos los derechos reservados.</p>
         <p>Hecho con <span style="color: #d4a574;">❤</span> para nuestra comunidad</p>
       </div>
     </footer>
   </main>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js?v=20261222d"></script>
 </body>
 </html>

@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>San Antonio de Padua</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="styles/main.css">
+  <meta name="description" content="Parroquia San Antonio de Padua: horarios de misas, sacramentos, eventos, oraciones y contacto.">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta property="og:title" content="San Antonio de Padua">
+  <meta property="og:description" content="Parroquia San Antonio de Padua: horarios de misas, sacramentos, eventos, oraciones y contacto.">
+  <meta property="og:locale" content="es_GT">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles/main.css?v=20261222d">
 </head>
 <body>
 
@@ -24,22 +30,21 @@
         </a>
         
         <!-- Menú Hamburguesa (SIEMPRE VISIBLE) -->
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
           <span></span>
           <span></span>
           <span></span>
         </button>
 
         <!-- Navegación Principal (OCULTA POR DEFECTO) -->
-        <nav class="nav-menu" id="navMenu">
+        <nav class="nav-menu" id="navMenu" aria-label="Menú principal">
           <ul class="nav-list">
             <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Inicio</a></li>
             <li><a href="pages/quienes-somos.html" class="nav-link"><i class="fas fa-users"></i> Quiénes Somos</a></li>
             <li><a href="pages/sacramentos.html" class="nav-link"><i class="fas fa-cross"></i> Sacramentos</a></li>
             <li><a href="pages/horarios.html" class="nav-link"><i class="fas fa-clock"></i> Horarios</a></li>
             <li><a href="pages/consejo-pastoral.html" class="nav-link"><i class="fas fa-hands-praying"></i> Consejo Pastoral</a></li>
-            <li><a href="pages/eventos.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
-            <li><a href="pages/noticias.html" class="nav-link"><i class="fas fa-newspaper"></i> Noticias</a></li>
+            <li><a href="pages/noticias.html" class="nav-link"><i class="fas fa-newspaper"></i> Noticias y Eventos</a></li>
             <li><a href="pages/galeria.html" class="nav-link"><i class="fas fa-images"></i> Galería</a></li>
             <li><a href="pages/contacto.html" class="nav-link"><i class="fas fa-envelope"></i> Contacto</a></li>
             <li><a href="pages/donaciones.html" class="nav-link"><i class="fas fa-hand-holding-heart"></i> Donaciones</a></li>
@@ -83,7 +88,7 @@
             </div> -->
           </div>
           <div class="welcome-image">
-            <img src="images/sadp.png" alt="San Antonio de Padua">
+            <img src="images/sadp.png" alt="San Antonio de Padua con el Niño Jesús" width="645" height="960">
           </div>
         </div>
       </section>
@@ -92,23 +97,22 @@
     <!-- Footer -->
     <footer>
       <div class="social-links">
-        <a href="https://www.facebook.com/share/1AquunAVcx/" target="_blank" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://www.instagram.com/parro.sanantoniodepadua?igsh=MXRneng4Nzg2MGgzNA==" target="_blank" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://share.google/6GaPNxTyI02Faqd63" target="_blank" class="social-icon" title="X"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="https://youtube.com/@sanantoniodepaduasaac?si=1y1MmxNRH4CD67kN" target="_blank" class="social-icon" title="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="https://www.tiktok.com/@sanantoniodepaduasaac?_r=1&_t=ZM-91NUqaGFZAB" target="_blank" class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></a>
-        <a href="#" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
-        <a href="https://www.iglesiacatolica.org.gt/" target="_blank" class="social-icon" title="Conferencia Episcopal de Guatemala"><i class="fas fa-link"></i></a>
-        <a href="https://www.facebook.com/p/Vicar%C3%ADa-Episcopal-de-Sacatep%C3%A9quez-100069181298861/?locale=es_LA" target="_blank" class="social-icon" title="Conferencia Episcopal de Sacatepéquez"><i class="fab fa-facebook"></i></a>
-        <a href="https://www.vatican.va/content/vatican/es.html" target="_blank" class="social-icon" title="Vaticano"><i class="fas fa-dove"></i></a>
+        <a href="https://www.facebook.com/share/1AquunAVcx/" target="_blank" rel="noopener" class="social-icon" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/parro.sanantoniodepadua?igsh=MXRneng4Nzg2MGgzNA==" target="_blank" rel="noopener" class="social-icon" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://x.com/san_saac" target="_blank" rel="noopener" class="social-icon" title="X" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://youtube.com/@sanantoniodepaduasaac?si=1y1MmxNRH4CD67kN" target="_blank" rel="noopener" class="social-icon" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.tiktok.com/@sanantoniodepaduasaac?_r=1&_t=ZM-91NUqaGFZAB" target="_blank" rel="noopener" class="social-icon" title="TikTok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="pages/contacto.html" class="social-icon" title="Contacto" aria-label="Contacto"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.iglesiacatolica.org.gt/" target="_blank" rel="noopener" class="social-icon" title="Conferencia Episcopal de Guatemala" aria-label="Conferencia Episcopal de Guatemala"><i class="fas fa-link"></i></a>
+        <a href="https://www.facebook.com/p/Vicar%C3%ADa-Episcopal-de-Sacatep%C3%A9quez-100069181298861/?locale=es_LA" target="_blank" rel="noopener" class="social-icon" title="Conferencia Episcopal de Sacatepéquez" aria-label="Conferencia Episcopal de Sacatepéquez"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.vatican.va/content/vatican/es.html" target="_blank" rel="noopener" class="social-icon" title="Vaticano" aria-label="Vaticano"><i class="fas fa-dove"></i></a>
       </div>
 
       <div class="footer-content">
         <div class="footer-section">
           <h3>Información</h3>
           <a href="pages/horarios.html">Horarios</a>
-          <a href="pages/eventos.html">Eventos</a>
-          <a href="pages/noticias.html">Noticias</a>
+          <a href="pages/noticias.html">Noticias y Eventos</a>
           <a href="pages/galeria.html">Galería</a>
         </div>
         <div class="footer-section">
@@ -119,20 +123,20 @@
         </div>
         <div class="footer-section">
           <h3>Enlaces Útiles</h3>
-          <a href="https://www.conferenciaepiscopal.org.gt/" target="_blank">Conferencia Episcopal de Guatemala</a>
-          <a href="https://www.vatican.va/content/vatican/es.html" target="_blank">Página del Vaticano</a>
+          <a href="https://www.conferenciaepiscopal.org.gt/" target="_blank" rel="noopener">Conferencia Episcopal de Guatemala</a>
+          <a href="https://www.vatican.va/content/vatican/es.html" target="_blank" rel="noopener">Página del Vaticano</a>
           <a href="pages/oraciones.html">Oraciones y Recursos</a>
           <a href="pages/enlaces.html">Enlaces</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2024 San Antonio de Padua. Todos los derechos reservados.</p>
+        <p>&copy; <span data-anio>2026</span> San Antonio de Padua. Todos los derechos reservados.</p>
         <p>Hecho con <span style="color: #d4a574;">❤</span> para nuestra comunidad</p>
       </div>
     </footer>
   </main>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261222d"></script>
 </body>
 </html>
