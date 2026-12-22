@@ -10,10 +10,10 @@
 <body>
 
   <div id="welcome" class="welcome">
-    <video id="intro-video" autoplay muted playsinline>
-      <source src="images/intro.mp4" type="video/mp4">
-    </video>
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
+    <button type="button" id="intro-skip" class="intro-skip">Saltar intro</button>
   </div>
+  <canvas id="intro-vuelo" aria-hidden="true"></canvas>
 
   <main id="main">
     <!-- Header con Menú Mejorado -->

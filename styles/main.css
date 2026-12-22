@@ -54,22 +54,92 @@ html, body {
   z-index: 1000;
 }
 
-#intro-video {
+/* Primer cuadro de la intro: se ve al instante, mientras carga el 3D */
+.welcome {
+  background: #1c0d05 url("../images/intro-inicio.jpg") center / auto 100% no-repeat;
+}
+
+@media (max-aspect-ratio: 745/1000) {
+  .welcome {
+    background-image: url("../images/intro-inicio-movil.jpg");
+    background-size: 100% auto;
+  }
+}
+
+/* Ya en marcha: se retira la foto inicial para que no asome tras el destello */
+.welcome.en-marcha {
+  background: #fff8ea;
+}
+
+#intro-canvas {
   position: absolute;
   top: 0; left: 0;
   width: 100%; height: 100%;
-  object-fit: cover;
-  z-index: 2;
+  display: block;
+  opacity: 0;
 }
 
-    /* ===== RESPONSIVE - MOBILE INTRO ALIGNMENT ===== */
-    @media (max-width: 768px) {
-      #intro-video {
-        object-position: -250px center;
-        width: 100%; height: 100%;
-      }
-    }
-    
+#intro-canvas.lista {
+  opacity: 1;
+  transition: opacity 0.35s linear;
+}
+
+#intro-vuelo {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1001;
+  pointer-events: none;
+}
+
+/* Mientras las partículas viajan, el lugar del santo espera vacío */
+#main.santo-en-vuelo {
+  display: flex;
+}
+
+#main.santo-en-vuelo .welcome-image {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+#main.santo-en-vuelo .welcome-image img {
+  opacity: 0;
+}
+
+#main.santo-en-vuelo.santo-llego .welcome-image img {
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+.intro-skip {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 214, 150, 0.45);
+  border-radius: 22px;
+  background: rgba(20, 10, 4, 0.55);
+  color: #ffe2b4;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease 0.4s, visibility 0s 0.4s, background 0.2s;
+}
+
+.intro-skip.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.intro-skip:hover,
+.intro-skip:focus-visible {
+  background: rgba(90, 50, 18, 0.8);
+}
+
 .fade-out { 
   opacity: 0; 
   transition: opacity 1.5s ease-out; 
