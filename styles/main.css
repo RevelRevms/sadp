@@ -1111,12 +1111,24 @@ footer.show {
 }
 
 .facebook-window {
+  position: relative;
   margin: 0 auto;
   overflow: hidden;
   border-radius: var(--border-radius);
 }
 
+.facebook-respaldo {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  right: 0;
+  padding: 0 1.5rem;
+  color: var(--secondary-color);
+  text-align: center;
+}
+
 .facebook-feed iframe {
+  position: relative;
   display: block;
   max-width: none;
   border: 0;

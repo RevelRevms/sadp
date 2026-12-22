@@ -82,7 +82,7 @@ const cargados = {};
 function cargarIntro(archivos) {
   return Promise.all(archivos.map(f => cargados[f] || (cargados[f] = new Promise((ok, no) => {
     const s = document.createElement('script');
-    s.src = 'js/intro/' + f + '?v=20261222i';
+    s.src = 'js/intro/' + f + '?v=20261222k';
     s.charset = 'utf-8';
     s.async = false;
     s.onload = ok;
@@ -296,6 +296,11 @@ document.querySelectorAll('[data-facebook]').forEach(caja => {
   boton.textContent = '¿No aparecen las publicaciones? Cambiar vista';
   caja.append(ventana, boton);
 
+  // Mensaje detrás del recuadro: sólo se ve si Facebook no muestra nada
+  const respaldo = document.createElement('p');
+  respaldo.className = 'facebook-respaldo';
+  respaldo.textContent = 'Cargando publicaciones… Si no aparecen, este navegador no las permite aquí: puedes verlas en Facebook con el enlace de abajo.';
+
   // Facebook no pasa de 500 px de ancho: para llenar el espacio, se amplía por escala
   function acomodar() {
     const disponible = caja.clientWidth;
@@ -307,12 +312,11 @@ document.querySelectorAll('[data-facebook]').forEach(caja => {
       base = nueva;
       marco = document.createElement('iframe');
       marco.title = 'Publicaciones recientes de la parroquia en Facebook';
-      marco.loading = 'lazy';
       marco.allow = 'encrypted-media; picture-in-picture; web-share';
       marco.allowFullscreen = true;
       marco.src = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(FACEBOOK_PARROQUIA)}&${alterna ? 'tabs=timeline' : 'show_posts=true'}&width=${base}&height=${altoMarco}&small_header=true&hide_cover=true&show_facepile=false&adapt_container_width=true&locale=es_LA`;
       ventana.textContent = '';
-      ventana.appendChild(marco);
+      ventana.append(respaldo, marco);
     }
     ventana.style.width = `${Math.floor(base * escala)}px`;
     marco.style.width = `${base}px`;
