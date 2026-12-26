@@ -98,6 +98,7 @@ function esperarToque(accion) {
     let reloj = 0, x0 = 0, y0 = 0, arrastre = false;
     introToque.querySelector('span').textContent = `${tactil ? 'Toca' : 'Haz clic'} para ${accion}`;
     introToque.classList.add('visible');
+    introSkip.classList.add('oculto');   // con la invitación en pantalla, "Saltar" ya no hace falta
     const contar = () => { clearTimeout(reloj); if (INTRO_ESPERA) reloj = setTimeout(seguir, INTRO_ESPERA * 1000); };
     // Deslizar el dedo juega con la luz; sólo un toque corto (o un clic) entra a la página
     const baja = e => { x0 = e.clientX; y0 = e.clientY; arrastre = false; contar(); };
