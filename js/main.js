@@ -59,11 +59,10 @@ function debeVerseIntro() {
   return !vista || (nav && nav.type === 'reload');
 }
 
-// ¿Cómo se muestra? 'video' = la misma animación ya filmada (celulares y equipos modestos)
-//                   '3d'    = en vivo (computadoras con tarjeta gráfica)
+// ¿Cómo se muestra? '3d'    = en vivo, en computadoras y celulares; se puede jugar con las partículas
+//                   'video' = la misma animación ya filmada, para equipos modestos
+// Aunque aquí salga '3d', la intro mide el equipo antes de empezar: si no alcanza, usa el video.
 function modoIntro() {
-  if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return 'video';
-  if (window.matchMedia('(pointer: coarse)').matches || Math.min(window.innerWidth, window.innerHeight) < 600) return 'video';
   if ((navigator.deviceMemory || 8) < 4 || (navigator.hardwareConcurrency || 8) < 4) return 'video';
   try {
     const gl = document.createElement('canvas').getContext('webgl2');
@@ -82,7 +81,7 @@ const cargados = {};
 function cargarIntro(archivos) {
   return Promise.all(archivos.map(f => cargados[f] || (cargados[f] = new Promise((ok, no) => {
     const s = document.createElement('script');
-    s.src = 'js/intro/' + f + '?v=20261222k';
+    s.src = 'js/intro/' + f + '?v=20261226a';
     s.charset = 'utf-8';
     s.async = false;
     s.onload = ok;
@@ -94,20 +93,31 @@ function cargarIntro(archivos) {
 // Muestra una invitación y cumple la promesa cuando la persona toca la pantalla
 const introToque = document.getElementById('intro-toque');
 function esperarToque(accion) {
-  const verbo = window.matchMedia('(pointer: coarse)').matches ? 'Toca' : 'Haz clic';
+  const tactil = window.matchMedia('(pointer: coarse)').matches;
   return new Promise(ok => {
-    let reloj = 0;
-    introToque.querySelector('span').textContent = `${verbo} para ${accion}`;
+    let reloj = 0, x0 = 0, y0 = 0, arrastre = false;
+    introToque.querySelector('span').textContent = `${tactil ? 'Toca' : 'Haz clic'} para ${accion}`;
     introToque.classList.add('visible');
+    const contar = () => { clearTimeout(reloj); if (INTRO_ESPERA) reloj = setTimeout(seguir, INTRO_ESPERA * 1000); };
+    // Deslizar el dedo juega con la luz; sólo un toque corto (o un clic) entra a la página
+    const baja = e => { x0 = e.clientX; y0 = e.clientY; arrastre = false; contar(); };
+    const mueve = e => {
+      if (e.buttons && Math.hypot(e.clientX - x0, e.clientY - y0) > 12) arrastre = true;
+      contar();   // mientras juega, no se le interrumpe
+    };
     const seguir = e => {
-      if (e && e.target === introSkip) return;
+      if (e && (e.target === introSkip || (arrastre && e.detail))) return;
       clearTimeout(reloj);
       welcome.removeEventListener('click', seguir);
+      welcome.removeEventListener('pointerdown', baja);
+      welcome.removeEventListener('pointermove', mueve);
       introToque.classList.remove('visible');
       ok();
     };
     welcome.addEventListener('click', seguir);
-    if (INTRO_ESPERA) reloj = setTimeout(seguir, INTRO_ESPERA * 1000);
+    welcome.addEventListener('pointerdown', baja);
+    welcome.addEventListener('pointermove', mueve);
+    contar();
   });
 }
 
@@ -135,6 +145,7 @@ if (welcome && introCanvas) {
       const pantalla = modo === '3d' ? introCanvas : introVideo;
       const opciones = {
         canvas: introCanvas,
+        zona: welcome,
         video: introVideo,
         flyCanvas: document.getElementById('intro-vuelo'),
         target: document.querySelector('.welcome-image img'),
@@ -159,7 +170,7 @@ if (welcome && introCanvas) {
         onEnd: devolverBarra
       };
       const listo = modo === '3d'
-        ? cargarIntro(['three.min.js', 'assets.js', 'textos.js', 'vuelo.js', 'intro.js']).then(() => IntroSADP.play(opciones))
+        ? cargarIntro(['three.min.js', 'assets.js', 'textos.js', 'luz.js', 'vuelo.js', 'intro.js']).then(() => IntroSADP.play(opciones))
         : cargarIntro(['vuelo.js', 'intro.js']).then(() => IntroSADP.playVideo(opciones));
       return listo.then(control => {
         introControl = control;

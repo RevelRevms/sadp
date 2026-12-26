@@ -95,6 +95,11 @@ html.intro-oscura body {
   background: #fff8ea;
 }
 
+/* El dedo mueve la luz, no la página */
+#welcome {
+  touch-action: none;
+}
+
 #intro-canvas,
 #intro-video {
   position: absolute;
@@ -123,6 +128,15 @@ html.intro-oscura body {
   width: 100%; height: 100%;
   object-fit: cover;
   opacity: 0;
+  pointer-events: none;
+}
+
+/* Chispas que deja el dedo sobre el video */
+.intro-chispas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
   pointer-events: none;
 }
 
